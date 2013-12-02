@@ -1,6 +1,6 @@
 To prepare BEdita release package follow these steps:
 
-## Generate the package
+### Generate the package
 
 1. switch your working copy to the branch on which build the package
 ```bash
@@ -31,7 +31,7 @@ The interactive script generates a change log file named ```changelog-tag_start-
 ```
 1. test the package generated installing it
 
-## Create tag and branch
+### Create tag and branch
 
 1. create git tag as **MAJOR-number.MINOR-number.PATCH-number** (3.2.0) or **MAJOR-number.MINOR-number.PRERELEASE-code** (3.2.beta)
 ```bash
