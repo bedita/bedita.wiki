@@ -10,7 +10,7 @@ git checkout branch-to-release
 ```bash
 ./cake.sh gettext update
 ```
-verify 100% italian translations. If some missing edit the .po file, commit and push.
+verify 100% italian translations. If some missing edit the .po files, commit and push.
 1. verify all unit tests
 1. edit ```bedita-app/config/bedita.ini.php``` and update the version variables
 ```php
