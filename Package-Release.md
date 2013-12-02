@@ -30,7 +30,7 @@ Commit and push.
 ```bash
 ./cake.sh deploy release
 ```
-1. test the package generated installing it
+1. test the package generated installing it. If it's ok create the *tar.gz*
 
 ### Create tag and branch
 
@@ -39,7 +39,7 @@ Commit and push.
 git tag -a 3.2.0 -m 'BEdita 3.2.0 release'
 git push origin 3.2.0
 ```
-1. once the tag is pushed, go to https://github.com/bedita/bedita/releases and create a release linked to that tag
+1. once the tag is pushed, go to https://github.com/bedita/bedita/releases and create a release linked to that tag. Upload the package *tar.gz* to the release just created. The release description (usually similar to bedita.com news) has to contain a link to change log (on Github choose the right branch navigate to CHANGES.md, click on it and copy the link next to the related title)
 1. **If it's a major version** create a new branch as **MAJOR-number.MINOR-number-codename**
 ```bash
 git branch 3.2-populus
