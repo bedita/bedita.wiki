@@ -25,6 +25,7 @@ commit and push.
 ./cake.sh deploy changelog
 ```
 The interactive script generates a change log file named ```changelog-tag_start-tag-branch_branch-name.md``` in ```bedita-app/tmp/logs/``` folder. Check it and edit where it is needed then append the content to ```CHANGES``` file after the **# ChangeLog** row.
+Commit and push.
 1. generate the package with the shell script
 ```bash
 ./cake.sh deploy release
