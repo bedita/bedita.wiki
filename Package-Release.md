@@ -11,7 +11,6 @@ git checkout branch-to-release
 ./cake.sh gettext update
 ```
 verify 100% italian translations. If some missing edit the .po files, commit and push.
-1. verify all unit tests
 1. edit ```bedita-app/config/bedita.ini.php``` and update the version variables
 ```php
 $config["userVersion"] = "BEdita 3.2";
@@ -26,6 +25,10 @@ commit and push.
 ```
 The interactive script generates a change log file named ```changelog-tag_start-tag-branch_branch-name.md``` in ```bedita-app/tmp/logs/``` folder. Check it and edit where it is needed then append the content to ```CHANGES``` file after the **# ChangeLog** row.
 Commit and push.
+1. **Verify all unit tests**.
+Generally they are automatic tested by Travis CI (if for some reason Travis CI doesn't work proceed to verify unit test manually):
+ * go to https://travis-ci.org/bedita/bedita in *Current* tab should be displayed the last commit on the branch to release (if not wait a moment or see *Build History*)
+ * wait Travis CI to finish the automatic test of the build then if it passed proceed with package creation else fix unit tests that don't work.
 1. generate the package with the shell script
 ```bash
 ./cake.sh deploy release
