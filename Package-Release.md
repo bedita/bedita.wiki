@@ -10,21 +10,20 @@ git checkout branch-to-release
 ```bash
 ./cake.sh gettext update
 ```
-verify 100% italian translations. If some missing edit the .po files, commit and push.
+verify 100% italian translations. If some missing edit the .po files.
 1. edit ```bedita-app/config/bedita.ini.php``` and update the version variables
 ```php
 $config["userVersion"] = "BEdita 3.2";
 $config["majorVersion"] = "3.2";
 $config["codenameVersion"] = "Populus";
 ```
-commit and push.
-1. edit ```Doxyfile``` property ```PROJECT_NUMBER = "3.2 Populus"```. Commit and push.
+1. edit ```Doxyfile``` property ```PROJECT_NUMBER = "3.2 Populus"```.
 1. generate CHANGELOG running the shell script
 ```bash
 ./cake.sh deploy changelog
 ```
 The interactive script generates a change log file named ```changelog-tag_start-tag-branch_branch-name.md``` in ```bedita-app/tmp/logs/``` folder. Check it and edit where it is needed then append the content to ```CHANGES``` file after the **# ChangeLog** row.
-Commit and push.
+1. Commit local changes and push to remote repository
 1. **Verify all unit tests**.
 Generally they are automatic tested by Travis CI (if for some reason Travis CI doesn't work proceed to verify unit test manually):
  * go to https://travis-ci.org/bedita/bedita in *Current* tab should be displayed the last commit on the branch to release (if not wait a moment or see *Build History*)
