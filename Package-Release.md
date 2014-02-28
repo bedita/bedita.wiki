@@ -24,7 +24,9 @@ To prepare BEdita release package follow these steps:
  ```
  The interactive script generates a change log file named ```changelog-tag_start-tag-branch_branch-name.md``` in ```bedita-app/tmp/logs/``` folder. Check it and edit where it is needed then append the content to ```CHANGES``` file after the **# ChangeLog** row.
 
-1. Commit local changes and push to remote repository
+1. check release code name ```$rel["releaseCodeName"]``` in ```bedita-app/vendors/release.cfg.php```
+1. check BEdita version in ```<titles>``` tag and in view title in ```setup/views``` files
+1. commit local changes and push to remote repository
 1. **Verify all unit tests**.
  Generally they are automatic tested by Travis CI (if for some reason Travis CI doesn't work proceed to verify unit test manually):
  * go to https://travis-ci.org/bedita/bedita in *Current* tab should be displayed the last commit on the branch to release (if not wait a moment or see *Build History*)
@@ -50,4 +52,5 @@ To prepare BEdita release package follow these steps:
  git branch 3.2-populus
  git push origin 3.2-populus
  ```
-1. once the tag is pushed, go to https://github.com/bedita/bedita/releases and create a release linked to that tag and referred @ relative branch. Upload the package *tar.gz* to the release just created. The release description (usually similar to bedita.com news) has to contain a link to change log (on Github choose the right branch navigate to CHANGES.md, click on it and copy the link next to the related title)
+1. once the tag is pushed, go to https://github.com/bedita/bedita/releases and create a release linked to that tag and referred @ relative branch. **First of all choose branch then tag** because if you choose tag branch isn't visible anymore.
+Upload the package *tar.gz* to the release just created. The release description (usually similar to bedita.com news) has to contain a link to change log (on Github choose the right branch navigate to CHANGES.md, click on it and copy the link next to the related title)
