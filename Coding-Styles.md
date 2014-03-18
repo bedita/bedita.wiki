@@ -1,0 +1,35 @@
+# PHP
+
+We are starting to follow the **PHP Framework Interop Group** guidelines.
+Precisely:
+* Basic Coding Standard http://www.php-fig.org/psr/psr-1/ 
+* Coding Style Guide http://www.php-fig.org/psr/psr-2/ 
+
+With these extensions:
+ * Property names MUST be declared in `camelCase`
+ * String Literals MUST be like `$a = 'Example String';`
+ * String Literals Containing Apostrophes MUST be like 
+    `$sql = "SELECT `id`, `name` from `people` "`
+         `. "WHERE `name`='Fred' OR `name`='Susan'";`
+ * Variable Substitution strings SHOULD be like `$greeting = "Hello $name, welcome back!";`
+ * Arrays containing Strings MUST be like `$testAray = array('key'  => 'kalue')`
+ * Arrays with many key/values SHOULD be represented like
+`    $sampleArray = array(`
+        `'firstKey'  => 'firstValue',`
+        `'secondKey' => 'secondValue',`
+    `);`
+
+Our code at the moment doesn't follow to all these guidelines, but will in the future.
+
+
+# Javascript
+
+
+# HTML, templates
+
+.....
+
+# CSS
+
+....
+
