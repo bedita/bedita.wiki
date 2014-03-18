@@ -47,11 +47,10 @@ We follow Idiomatic.js coding styles https://github.com/rwaldron/idiomatic.js/ w
 As a rule of thumb we try to follow PHP guidelines defined above also in Javascript when applicable.
 
 
-# HTML, templates
+# HTML / Smarty templates
 
-.....
+TODO
 
 # CSS
 
-....
-
+TODO
