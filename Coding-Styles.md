@@ -9,13 +9,13 @@ With these extensions:
  * Property names MUST be declared in `camelCase`
  * String Literals MUST be like `$a = 'Example String';`
  * String Literals Containing Apostrophes MUST be like 
-    `$sql = "SELECT `id`, `name` from `people` "`
-         `. "WHERE `name`='Fred' OR `name`='Susan'";`
+    `$sql = "SELECT id, name from people WHERE name='Andrea'";`
  * Variable Substitution strings SHOULD be like `$greeting = "Hello $name, welcome back!";`
- * Arrays containing Strings MUST be like `$testAray = array('key'  => 'kalue')`
+ * Arrays containing Strings MUST be like `$testArray = array('key'  => 'kalue')`
  * Arrays with many key/values SHOULD be represented like
+
 `    $sampleArray = array(`
-        `'firstKey'  => 'firstValue',`
+        `'firstKey' => 'firstValue',`
         `'secondKey' => 'secondValue',`
     `);`
 
