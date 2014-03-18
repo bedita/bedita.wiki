@@ -1,12 +1,9 @@
-
 This is document is a modified version of https://github.com/rwaldron/idiomatic.js
 
 ## Table of Contents
 
  * [Whitespace](#whitespace)
  * [Beautiful Syntax](#spacing)
- * [Type Checking (Courtesy jQuery Core Style Guidelines)](#type)
- * [Conditional Evaluation](#cond)
  * [Practical Style](#practical)
  * [Naming](#naming)
 
