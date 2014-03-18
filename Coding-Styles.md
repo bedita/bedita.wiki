@@ -42,6 +42,8 @@ Our code at the moment doesn't follow to all these guidelines, but will in the f
 # Javascript
 
 
+We follow Idiomatic.js coding styles https://github.com/rwaldron/idiomatic.js/ with some exceptions and custom guidelines specified in our [BEdita JS coding style](https://github.com/bedita/bedita/wiki/Javascript-Coding-Style)
+
 # HTML, templates
 
 .....
