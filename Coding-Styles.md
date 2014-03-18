@@ -5,7 +5,16 @@ Precisely:
 * Basic Coding Standard http://www.php-fig.org/psr/psr-1/ 
 * Coding Style Guide http://www.php-fig.org/psr/psr-2/ 
 
-With these extensions:
+With these exceptions and extensions:
+ * [Exception] Opening classes and methods braces MUST be on the same line like
+  
+   ```php
+   class Foo extends Bar {
+       public function sampleFunction($a, $b = null) {
+           //method body  
+       }
+   }
+   ```
  * Property names MUST be declared in `camelCase`
  * String Literals MUST be like
    
