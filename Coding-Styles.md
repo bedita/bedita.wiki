@@ -7,17 +7,34 @@ Precisely:
 
 With these extensions:
  * Property names MUST be declared in `camelCase`
- * String Literals MUST be like `$a = 'Example String';`
+ * String Literals MUST be like
+   
+   ```php 
+   $a = 'Example String';
+   ```
  * String Literals Containing Apostrophes MUST be like 
-    `$sql = "SELECT id, name from people WHERE name='Andrea'";`
- * Variable Substitution strings SHOULD be like `$greeting = "Hello $name, welcome back!";`
- * Arrays containing Strings MUST be like `$testArray = array('key'  => 'kalue')`
+
+   ```php 
+   $sql = "SELECT id, name from people WHERE name='Andrea'";
+   ```
+ * Variable Substitution strings SHOULD be like 
+
+   ```php 
+   $greeting = "Hello $name, welcome back!";
+   ```
+ * Arrays containing Strings MUST be like 
+
+   ```php 
+   $testArray = array('key'  => 'kalue');
+   ```
  * Arrays with many key/values SHOULD be represented like
 
-`    $sampleArray = array(`
-        `'firstKey' => 'firstValue',`
-        `'secondKey' => 'secondValue',`
-    `);`
+  ```php
+    $sampleArray = array(
+        'firstKey' => 'firstValue',
+        'secondKey' => 'secondValue',
+    );
+  ```
 
 Our code at the moment doesn't follow to all these guidelines, but will in the future.
 
