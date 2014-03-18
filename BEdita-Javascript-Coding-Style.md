@@ -1,4 +1,5 @@
-### This is document is a modified version of https://github.com/rwaldron/idiomatic.js
+
+This is document is a modified version of https://github.com/rwaldron/idiomatic.js
 
 ## Table of Contents
 
@@ -8,11 +9,6 @@
  * [Conditional Evaluation](#cond)
  * [Practical Style](#practical)
  * [Naming](#naming)
- * [Misc](#misc)
- * [Native & Host Objects](#native)
- * [Comments](#comments)
- * [One Language Code](#language)
-
 
 1. <a name="whitespace">Whitespace</a>
   - Never mix spaces and tabs.
@@ -120,29 +116,8 @@
 
       // all statements after the variables declarations.
     }
-    
-    // 2.B.1.4
-    // const and let, from ECMAScript 6, should likewise be at the top of their scope (block).
-    
-    // Bad
-    function foo() {
-      let foo,
-        bar;
-      if (condition) {
-        bar = '';
-        // statements
-      }
-    }
-    // Good
-    function foo() {
-      let foo;
-      if (condition) {
-        let bar = '';
-        // statements
-      }
-    }
     ```
-
+ 
     ```javascript
 
     // 2.B.2.1
