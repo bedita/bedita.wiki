@@ -10,9 +10,11 @@ With these exceptions and extensions:
   
    ```php
    class Foo extends Bar {
+
        public function sampleFunction($a, $b = null) {
            //method body  
        }
+
    }
    ```
  * Property names MUST be declared in `camelCase`
