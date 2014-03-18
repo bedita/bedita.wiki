@@ -6,7 +6,7 @@ Precisely:
 * Coding Style Guide http://www.php-fig.org/psr/psr-2/ 
 
 With these exceptions and extensions:
- * **Exception**: opening class and method braces MUST be on the same line like
+ * **Exception**: opening braces for classes and methos MUST be on the same line like
   
    ```php
    class Foo extends Bar {
