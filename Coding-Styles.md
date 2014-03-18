@@ -36,7 +36,7 @@ With these exceptions and extensions:
  * Arrays containing Strings MUST be like 
 
    ```php 
-   $testArray = array('key'  => 'kalue');
+   $testArray = array('key'  => 'value');
    ```
  * Arrays with many key/values SHOULD be represented like
 
