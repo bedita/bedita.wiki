@@ -13,6 +13,7 @@ This is document is a modified version of https://github.com/rwaldron/idiomatic.
  - If your editor supports it, always work with the "show invisibles" setting turned on.
 
 2. <a name="spacing">Beautiful Syntax</a>
+
     A. Parens, Braces, Linebreaks
 
     ```javascript
@@ -269,17 +270,6 @@ This is document is a modified version of https://github.com/rwaldron/idiomatic.
 
     ```javascript
 
-    // 6.A.3.1
-    // Naming strings
-
-    `dog` is a string
-
-
-    // 6.A.3.2
-    // Naming arrays
-
-    `dogs` is an array of `dog` strings
-
     // 6.A.3.3
     // Naming functions, objects, instances, etc
 
@@ -290,12 +280,6 @@ This is document is a modified version of https://github.com/rwaldron/idiomatic.
     // Naming constructors, prototypes, etc.
 
     PascalCase; constructor function
-
-
-    // 6.A.3.5
-    // Naming regular expressions
-
-    rDesc = //;
 
 
     // 6.A.3.6
@@ -310,11 +294,6 @@ This is document is a modified version of https://github.com/rwaldron/idiomatic.
 
     ```
 
-
-### Comma First.
-
-Any project that cites this document as its base style guide will not accept comma first code formatting, unless explicitly specified otherwise by that project's author.
-
 ----------
 
-<a rel="license" href="http://creativecommons.org/licenses/by/3.0/deed.en_US"><img alt="Creative Commons License" style="border-width:0" src="http://i.creativecommons.org/l/by/3.0/80x15.png" /></a><br /><span xmlns:dct="http://purl.org/dc/terms/" property="dct:title">Principles of Writing Consistent, Idiomatic JavaScript</span> by <a xmlns:cc="http://creativecommons.org/ns#" href="https://github.com/rwldrn/idiomatic.js" property="cc:attributionName" rel="cc:attributionURL">Rick Waldron and Contributors</a> is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by/3.0/deed.en_US">Creative Commons Attribution 3.0 Unported License</a>.<br />Based on a work at <a xmlns:dct="http://purl.org/dc/terms/" href="https://github.com/rwldrn/idiomatic.js" rel="dct:source">github.com/rwldrn/idiomatic.js</a>.
+This document is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by/3.0/deed.en_US">Creative Commons Attribution 3.0 Unported License</a>.<br />Based on a work at <a xmlns:dct="http://purl.org/dc/terms/" href="https://github.com/rwldrn/idiomatic.js" rel="dct:source">github.com/rwldrn/idiomatic.js</a>.
