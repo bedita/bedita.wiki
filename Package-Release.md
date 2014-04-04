@@ -40,11 +40,11 @@ To prepare BEdita release package follow these steps:
 
 ### Create tag and branch
 
-1. create git tag as **MAJOR-number.MINOR-number.PATCH-number** (3.2.0) or **MAJOR-number.MINOR-number.PRERELEASE-code** (3.2.beta)
+1. create git tag as **vMAJOR-number.MINOR-number.PATCH-number** (v3.2.0) or **vMAJOR-number.MINOR-number.PRERELEASE-code** (v3.2.beta)
 
  ```bash
- git tag -a 3.2.0 -m 'BEdita 3.2.0 release'
- git push origin 3.2.0
+ git tag -a v3.2.0 -m 'BEdita 3.2.0 release'
+ git push origin v3.2.0
  ```
 1. **If it's a major version** create a new branch as **MAJOR-number.MINOR-number-codename**
 
