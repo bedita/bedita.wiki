@@ -51,11 +51,11 @@ To prepare BEdita release package follow these steps:
  git tag -a v3.2.0 -m 'BEdita 3.2.0 release'
  git push origin v3.2.0
  ```
-1. **If it's a major version** create a new branch as **MAJOR-number.MINOR-number-codename**
+1. **If it's a major version** create a new branch as **MAJOR-number-codename**
 
  ```bash
- git branch 3.2-populus
- git push origin 3.2-populus
+ git branch 3-corylus
+ git push origin 3-corylus
  ```
 1. once the tag is pushed, go to https://github.com/bedita/bedita/releases and create a release linked to that tag and referred @ relative branch. **First of all choose branch then tag** because if you choose tag branch isn't visible anymore.
 Upload the package *tar.gz* to the release just created. The release description (usually similar to bedita.com news) has to contain a link to change log (on Github choose the right branch navigate to CHANGES.md, click on it and copy the link next to the related title)
