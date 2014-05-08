@@ -32,7 +32,7 @@ To prepare BEdita release package follow these steps:
 1. check BEdita version in ```<titles>``` tag and in view title in ```setup/views``` files
 1. commit local changes and push to remote repository
 1. **Verify all unit tests**.
- Generally they are automatic tested by Travis CI (if for some reason Travis CI doesn't work proceed to verify unit test manually):
+ Generally they are automatic tested by [Travis CI](https://travis-ci.org/bedita/bedita) (if for some reason Travis CI doesn't work proceed to verify unit test manually):
  * go to https://travis-ci.org/bedita/bedita in *Current* tab should be displayed the last commit on the branch to release (if not wait a moment or see *Build History*)
  * wait Travis CI to finish the automatic test of the build then if it passed proceed with package creation else fix unit tests that don't work.
 
