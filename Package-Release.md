@@ -3,15 +3,18 @@ To prepare BEdita release package follow these steps:
 ### Generate the package
 
 1. switch your working copy to the branch on which build the package
+ 
  ```bash
  git checkout branch-to-release
  ```
 1. verify i18n running the shell scrit
+ 
  ```bash
  ./cake.sh gettext update
  ```
  verify 100% italian translations. If some missing edit the .po files.
 1. edit ```bedita-app/config/bedita.ini.php``` and update the version variables
+ 
  ```php
  $config["userVersion"] = "BEdita 3.2";
  $config["majorVersion"] = "3.2";
@@ -19,6 +22,7 @@ To prepare BEdita release package follow these steps:
  ```
 1. edit ```Doxyfile``` property ```PROJECT_NUMBER = "3.2 Populus"```.
 1. generate CHANGELOG running the shell script
+ 
  ```bash
  ./cake.sh deploy changelog
  ```
@@ -33,6 +37,7 @@ To prepare BEdita release package follow these steps:
  * wait Travis CI to finish the automatic test of the build then if it passed proceed with package creation else fix unit tests that don't work.
 
 1. generate the package with the shell script
+ 
  ```bash
  ./cake.sh deploy release
  ```
