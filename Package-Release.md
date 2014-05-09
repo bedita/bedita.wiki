@@ -28,7 +28,7 @@ To prepare BEdita release package follow these steps:
  ```
  The interactive script generates a change log file named ```changelog-tag_start-tag-branch_branch-name.md``` in ```bedita-app/tmp/logs/``` folder. Check it and edit where it is needed then append the content to ```CHANGES``` file after the **# ChangeLog** row.
 
-1. check release code name ```$rel["releaseCodeName"]``` in ```bedita-app/vendors/release.cfg.php```
+1. check release code name ```$rel["releaseCodeName"]``` in ```bedita-app/vendors/shells/release.cfg.php```
 1. check BEdita version in ```<titles>``` tag and in view title in ```setup/views``` files
 1. commit local changes and push to remote repository
 1. **Verify all unit tests**.
