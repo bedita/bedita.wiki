@@ -17,7 +17,7 @@ To prepare BEdita release package follow these steps:
  
  ```php
  $config["userVersion"] = "BEdita 3.2";
- $config["majorVersion"] = "3.2";
+ $config["majorVersion"] = "3.2.0";
  $config["codenameVersion"] = "Populus";
  ```
 1. edit ```Doxyfile``` property ```PROJECT_NUMBER = "3.2 Populus"```.
