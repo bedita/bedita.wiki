@@ -107,15 +107,13 @@ Algorithm (briefly):
 
 An object is already present in the BEdita system. Possible policies:
 
-* a) skip it: import just ignores the object
-* b) override it: import overrides existing object with the new one
-* c) clone it: import create a copy of the object, with new data
+* a) skip: import just ignores the object
+* b) override: import overrides existing object with the new one
+* c) clone: import create a copy of the object, with new data
 
 #### Media file import ####
 
 * a) Media filesystem is copied in a new folder ```MEDIA_ROOT/import-<timestamp>/ ```.
-* b) Import upload media using BEdita API
+* b) Upload each single media using BEdita API
 
 Solution a) seems straight, faster than b).
-
-### Section export example ###
