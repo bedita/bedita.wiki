@@ -92,6 +92,15 @@ Example: 1 publication, 2 sections, 1 document (in both sections) with attached 
 }
 ```
 
-## Importing data ##
+## Importing/exporting data ##
 
 ### Section import example ###
+
+Example: 1 section, 2 documents (both inside the section) with attached image, 1 relation between documents.
+Algorithm (briefly):
+
+1. cycle over json["tree"]["sections"] items: creating bedita section(s) and tracking association Section.id (new object id) - json["tree"]["sections"]["id"] (import object id)
+2. cycle over json["tree"]["objects"] items: creating bedita objects and tracking association BEObject.id (new object id) - json["tree"]["objects"]["id"] (import object id)
+3. cycle over json["tree"]["relations"] items: creating bedita relations
+
+### Section export example ###
