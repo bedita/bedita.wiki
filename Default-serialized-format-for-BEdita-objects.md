@@ -107,9 +107,9 @@ Algorithm (briefly):
 
 An object is already present in the BEdita system. Possible policies:
 
-* a) skip: import just ignores the object
-* b) override: import overrides existing object with the new one
-* c) clone: import create a copy of the object, with new data
+* a) Skip: import just ignores the object
+* b) Override: import overrides existing object with the new one
+* c) Clone: import create a copy of the object, with new data
 
 #### Media file import ####
 
