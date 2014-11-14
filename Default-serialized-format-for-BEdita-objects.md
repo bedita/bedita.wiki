@@ -105,11 +105,8 @@ Algorithm (briefly):
 
 #### Object collision policies ####
 
-An object is already present in the BEdita system. Possible policies:
-
-* a) Skip: import just ignores the object
-* b) Override: import overrides existing object with the new one
-* c) Clone: import create a copy of the object, with new data
+An object is already present in the BEdita system.
+Possible policies:
 
 * a) Merge: merge relations (always for imported objects)
 * b) New: create new object with new nickname
