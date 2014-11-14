@@ -111,6 +111,13 @@ An object is already present in the BEdita system. Possible policies:
 * b) Override: import overrides existing object with the new one
 * c) Clone: import create a copy of the object, with new data
 
+* a) Merge: merge relations (always for imported objects)
+* b) New: create new object with new nickname
+* c) Override: remove object with same nickname (default)
+* d) Ignore: ignore object
+* e) Update: merge relations and update data
+
+
 #### Media file import ####
 
 * a) Media filesystem is copied in a new folder ```MEDIA_ROOT/import-<timestamp>/ ```.
