@@ -103,4 +103,19 @@ Algorithm (briefly):
 2. cycle over ```json["tree"]["objects"]``` items: creating bedita objects and tracking association ```BEObject.id``` (new object id) - ```json["tree"]["objects"]["id"]``` (import object id)
 3. cycle over ```json["tree"]["relations"]``` items: creating bedita relations
 
+#### Object collision policies ####
+
+An object is already present in the BEdita system. Possible policies:
+
+a) skip it: import just ignores the object
+b) override it: import overrides existing object with the new one
+c) clone it: import create a copy of the object, with new data
+
+#### Media file import ####
+
+a) Media filesystem is copied in a new folder ```MEDIA_ROOT/import-<timestamp>/ ```.
+b) Import upload media using BEdita API
+
+Solution a) seems straight, faster than b).
+
 ### Section export example ###
