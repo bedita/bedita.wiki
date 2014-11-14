@@ -1,8 +1,10 @@
-3 level structure
+# 3 level structure #
 
  * tree sections tree - most descriptive, could also be avoided
  * objects a flat list of objects of all types, with their attributes, tree position, custom properties....
  * relations object relations
+
+## json example ##
 
 Example: 1 publication, 2 sections, 1 document (in both sections) with attached image, 1 custom type object.
 
@@ -89,3 +91,7 @@ Example: 1 publication, 2 sections, 1 document (in both sections) with attached 
   ]
 }
 ```
+
+## Importing data ##
+
+### Section import example ###
