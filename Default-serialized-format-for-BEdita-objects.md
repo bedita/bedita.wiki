@@ -1,4 +1,4 @@
-# 3 level structure #
+# format: 3 level structure #
 
  * tree sections tree - most descriptive, could also be avoided
  * objects a flat list of objects of all types, with their attributes, tree position, custom properties....
@@ -91,6 +91,7 @@ Example: 1 publication, 2 sections, 1 document (in both sections) with attached 
   ]
 }
 ```
+# operations #
 
 ## Importing/exporting data ##
 
@@ -113,16 +114,6 @@ Possible policies:
 * c) Override: remove object with same nickname (default)
 * d) Ignore: ignore object
 * e) Update: merge relations and update data
-
-```
-$collisionPolicy = array(
-    "merge" => "Merge relations (always for imported objects)",
-    "new" => "Create new object with new nickname",
-    "override" => "Remove object with same nickname (default)",
-    "ignore" => "Ignore object",
-    "update" => "Merge relations and update data",
-);
-```
 
 #### Media file import ####
 
