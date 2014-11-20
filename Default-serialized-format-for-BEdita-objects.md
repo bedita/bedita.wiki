@@ -114,6 +114,15 @@ Possible policies:
 * d) Ignore: ignore object
 * e) Update: merge relations and update data
 
+```
+$collisionPolicy = array(
+    "merge" => "Merge relations (always for imported objects)",
+    "new" => "Create new object with new nickname",
+    "override" => "Remove object with same nickname (default)",
+    "ignore" => "Ignore object",
+    "update" => "Merge relations and update data",
+);
+```
 
 #### Media file import ####
 
