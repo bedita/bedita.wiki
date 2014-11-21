@@ -31,25 +31,25 @@ Example: 1 publication, 2 sections, 1 document (in both sections) with attached 
   "objects":[   
     {
       "id": 1,  // generic alphanumeric unique id or name - BEdita id will be different
-      "objectType": "Area",
+      "objectType": "area",
       "title": "Publication Title",
       "description": "Publication Description"
     },
     {
       "id": 2,
-      "objectType": "Section",
+      "objectType": "section",
       "title": "First Section",
       "description": "First Section Description"
     },
     {
       "id": 3,
-      "objectType": "Section",
+      "objectType": "section",
       "title": "Second Section",
       "description": "Second Section Description"
     },
     {
       "id": 4,
-      "objectType": "Document",
+      "objectType": "document",
       "parents": [2, 3],
       "title": "Document Title",
       "description": "Document Description",
@@ -57,14 +57,14 @@ Example: 1 publication, 2 sections, 1 document (in both sections) with attached 
     },
     {
       "id": 5,
-      "objectType": "Image",
+      "objectType": "image",
       "title": "Image Title",
       "description": "Image Description",
       "uri": "/path/to/image.jpg"
     },
     {
       "id": 6,
-      "objectType": "CustomType",
+      "objectType": "custom_type",
       "title": "Custom Title",
       "description": "Custom Description",
 
