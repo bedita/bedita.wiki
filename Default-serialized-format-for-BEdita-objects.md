@@ -91,6 +91,38 @@ Example: 1 publication, 2 sections, 1 document (in both sections) with attached 
   ]
 }
 ```
+
+### Alternative Structure ###
+
+Evaluate if it's better. Changes involve only objects (it uses id as key) and relations (it uses switch as key)
+
+```
+"objects": {
+
+    1: {
+        "id": 1,
+        "objectType": "custom_type",
+        "title": "Custom Title",
+        "description": "Custom Description",
+    },
+    34: {... }
+
+}
+
+ "relations": {
+    "attach" : [{
+      "idLeft": 4,
+      "idRight": 5,
+      "switch": "attach",
+      "params":[]
+    },
+    ...
+    ],
+    "seealso": []
+  },
+```
+
+
 # operations #
 
 ## Importing/exporting data ##
