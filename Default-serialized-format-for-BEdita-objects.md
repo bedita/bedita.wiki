@@ -1,10 +1,10 @@
-# format: 3 level structure #
+# Format: 3-level structure #
 
  * tree sections tree - most descriptive, could also be avoided
  * objects a flat list of objects of all types, with their attributes, tree position, custom properties....
  * relations object relations
 
-## json example ##
+## JSON example ##
 
 Example: 1 publication, 2 sections, 1 document (in both sections) with attached image, 1 custom type object.
 
@@ -81,13 +81,7 @@ Example: 1 publication, 2 sections, 1 document (in both sections) with attached 
       "idRight": 5,
       "switch": "attach",
       "params": {}
-    },
-    {
-      "idLeft": 5,
-      "idRight": 4,
-      "switch": "attach",
-      "params": {}
-    }
+    }  // Relations must be written in tree just once. Inverse relations are automatically created.
   ]
 }
 ```
@@ -122,8 +116,101 @@ Evaluate if it's better. Changes involve only objects (it uses id as key) and re
   },
 ```
 
+## XML Example ##
+This is an early draft. The XML format aims to be as similar as possible to the JSON standard, as it will be automatically converted into the JSON format, then imported as that.
 
-# operations #
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<bedita>
+	<tree>
+		<root id="1" />
+
+		<section id="2" parent="1" />
+		<section id="3" parent="1" />
+	</tree>
+
+	<objects>
+		<object id="1" type="area">
+			<title>Publication Title</title>
+			<description>Publication Description</description>
+		</object>
+		<object id="2" type="section">
+			<title>First Section</title>
+			<description>First Section Description</description>
+		</object>
+		<object id="3" type="section">
+			<title>Second Section</title>
+			<description>Second Section Description</description>
+		</object>
+
+		<object id="4" type="document" parents="1 2">
+			<title>Document Title</title>
+			<description>
+<![CDATA[
+<p>
+	HTML <i>Document</i> Description.
+</p>
+]]>
+			</description>
+
+			<!-- Custom defined properties. -->
+			<custom-properties type="xml">
+				<custom-prop-1>Value 1</custom-prop-1>
+
+				<custom-prop-2>
+					<a>A</a>
+
+					<b>B</b>
+					<b>BB</b>
+				</custom-prop-2>
+				<!--
+					This will be automatically JSON-ified as:
+					{"customProp1": "Value 1", "customProp2": {"a": "A", "b": ["B", "BB"]}}
+				-->
+			</custom-properties>
+		</object>
+		<object id="5" type="image">
+			<title>Image Title</title>
+			<description>Image Description</description>
+			<uri>/path/to/image.jpg</uri>
+
+			<!-- Custom defined properties. -->
+			<custom-properties type="json"><![CDATA[{"prop1": 123, "prop2": [1, 2, 3]}]]></custom-properties>
+		</object>
+		<object id="6" type="custom_type">
+			<title>Custom Title</title>
+			<description>Custom Description</description>
+
+			<!-- Custom model properties. -->
+			<new-string-property>custom value</new-string-property>
+			<new-int-property>12345</new-int-property>
+		</object>
+	</objects>
+
+	<relations>
+		<attach id-left="4" id-right="5" priority="1" type="xml">
+			<param-key-1>1234</param-key-1>
+
+			<param-array-2>array value 1</param-array-2>
+			<param-array-2>array value 2</param-array-2>
+			<!--
+				This will be automatically JSON-ified as:
+				{"paramKey1": 1234, "paramArray2": ["array value 1", "array value 2"]}
+			-->
+		</attach>
+
+		<seealso id-left="4" id-right="6" type="json"><![CDATA[{"key": "val"}]]></seealso>
+
+		<!-- This relation has no priority nor parameters: -->
+		<custom-relation id-left="6" id-right="5"></custom-relation>
+	</relations>
+</bedita>
+```
+
+All `<object>` and `<relations>` sub-tags can have a `type="xml|json"` attribute. If `xml` is specified, the XML-subtree relative to that node will be automatically JSON-ified. If `json`, system will assume that as already JSON-ified, and will perform basic syntax checks and JSON-decoding.
+Please note that `type` attribute has a different meaning in `<object>` tag, as it specifies the object-type of the object.
+
+# Operations #
 
 ## Importing/exporting data ##
 
