@@ -114,7 +114,7 @@ Evaluate if it's better. Changes involve only objects (it uses id as key) and re
       "idLeft": 4,
       "idRight": 5,
       "switch": "attach",
-      "params":[]
+      "params": {}
     },
     ...
     ],
