@@ -53,7 +53,7 @@ Example: 1 publication, 2 sections, 1 document (in both sections) with attached 
       "parents": [2, 3],
       "title": "Document Title",
       "description": "Document Description",
-      "customProperties": []
+      "customProperties": {}
     },
     {
       "id": 5,
@@ -80,13 +80,13 @@ Example: 1 publication, 2 sections, 1 document (in both sections) with attached 
       "idLeft": 4,
       "idRight": 5,
       "switch": "attach",
-      "params":[]
+      "params": {}
     },
     {
       "idLeft": 5,
       "idRight": 4,
       "switch": "attach",
-      "params":[]
+      "params": {}
     }
   ]
 }
