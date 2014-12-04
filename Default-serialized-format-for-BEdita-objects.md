@@ -1,5 +1,6 @@
-# Format: 3-level structure #
+# Format: 4-level structure #
 
+ * config - declarations for specific settings (i.e. customProperties)
  * tree sections tree - most descriptive, could also be avoided
  * objects a flat list of objects of all types, with their attributes, tree position, custom properties....
  * relations object relations
