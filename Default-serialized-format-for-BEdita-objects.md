@@ -26,7 +26,7 @@ Example: 1 publication, 2 sections, 1 document (in both sections) with attached 
   },
 
   // BEdita objects
-  // reserved property names: id, objectType, parents, categories, customProperties
+  // reserved property names: id, objectType, parents, categories, tags, customProperties
   // other properties may use their names
   "objects":[   
     {
@@ -53,7 +53,33 @@ Example: 1 publication, 2 sections, 1 document (in both sections) with attached 
       "parents": [2, 3],
       "title": "Document Title",
       "description": "Document Description",
-      "customProperties": {}
+
+      // default behaviour: missing custom properties are not set
+      // if not set do we need a definition in JSON?
+      "customProperties": [    
+         {
+           "name": "PropertyName1",  // property name (as in properties.name)
+           "value": "Property Value1"
+         },
+         {
+           "name": "PropertyName2",
+           "value": "Property Value2"
+         }
+       ],
+      
+      // default behaviour: missing categories are created
+      "categories": [    
+            {
+             "name": "category1",  // url friendly unique name
+             "label": "Category 1" // label (optional)
+            },
+            {
+              name: category2
+            }
+       ],
+
+      // missing tags are created
+      "tags": ["Tag1", "Tag2"]
     },
     {
       "id": 5,
