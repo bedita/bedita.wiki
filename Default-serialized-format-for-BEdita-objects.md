@@ -14,7 +14,8 @@ Example: 1 publication, 2 sections, 1 document (in both sections) with attached 
 
   // config data
   "config": {
-    // default behaviour: if customProperty exists with different dataType or options list, conflict should be managed somehow (error? ...)
+    // if customProperty exists with different dataType or options list,
+    // conflict should be managed somehow (error? ...)
     "customProperties": [
       {
         "name": "PropertyName1",
