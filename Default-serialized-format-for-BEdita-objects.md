@@ -12,7 +12,7 @@ Example: 1 publication, 2 sections, 1 document (in both sections) with attached 
 {
   // sections tree description  
   "tree":{
-    "root": 1,
+    "roots": [1],
     "sections":[
       {
         "id":2,
