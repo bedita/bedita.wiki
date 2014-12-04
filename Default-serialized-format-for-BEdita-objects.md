@@ -10,10 +10,27 @@ Example: 1 publication, 2 sections, 1 document (in both sections) with attached 
 
 ```
 {
+  // config data
+  "config": {
+    "customProperties": [
+      {
+        "name": "PropertyName1",
+        "objectType": "document",
+        "dataType": "text" // can be number, date, text, options
+      },
+      {
+        "name": "PropertyName2",
+        "objectType": "document",
+        "dataType": "options",
+        "options": [ "val1", "val2" ],
+        "multipleChoice": true
+      },
+    ]
+  },
   // sections tree description  
-  "tree":{
+  "tree": {
     "roots": [1],
-    "sections":[
+    "sections": [
       {
         "id":2,
         "parent": 1
@@ -28,7 +45,7 @@ Example: 1 publication, 2 sections, 1 document (in both sections) with attached 
   // BEdita objects
   // reserved property names: id, objectType, parents, categories, tags, customProperties
   // other properties may use their names
-  "objects":[   
+  "objects": [   
     {
       "id": 1,  // generic alphanumeric unique id or name - BEdita id will be different
       "objectType": "area",
@@ -74,7 +91,7 @@ Example: 1 publication, 2 sections, 1 document (in both sections) with attached 
              "label": "Category 1" // label (optional)
             },
             {
-              name: category2
+              "name": "category2"
             }
        ],
 
@@ -101,7 +118,7 @@ Example: 1 publication, 2 sections, 1 document (in both sections) with attached 
   ],
 
   // object relations
-  "relations":[
+  "relations": [
     {
       "idLeft": 4,
       "idRight": 5,
