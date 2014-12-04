@@ -11,6 +11,7 @@ Example: 1 publication, 2 sections, 1 document (in both sections) with attached 
 
 ```
 {
+
   // config data
   "config": {
     // default behaviour: if customProperty exists with different dataType or options list, conflict should be managed somehow (error? ...)
@@ -29,6 +30,7 @@ Example: 1 publication, 2 sections, 1 document (in both sections) with attached 
       },
     ]
   },
+
   // sections tree description  
   "tree": {
     "roots": [1],
