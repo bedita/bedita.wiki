@@ -1,9 +1,9 @@
 # Format: 4-level structure #
 
- * config - declarations for specific settings (i.e. customProperties)
- * tree sections tree - most descriptive, could also be avoided
- * objects a flat list of objects of all types, with their attributes, tree position, custom properties....
- * relations object relations
+ * **config** - declarations for specific settings (i.e. customProperties)
+ * **tree** sections tree - most descriptive, could also be avoided
+ * **objects** a flat list of objects of all types, with their attributes, tree position, custom properties....
+ * **relations** object relations
 
 ## JSON example ##
 
@@ -109,7 +109,7 @@ Example: 1 publication, 2 sections, 1 document (in both sections) with attached 
       "objectType": "image",
       "title": "Image Title",
       "description": "Image Description",
-      "uri": "/path/to/image.jpg"
+      "uri": "/path/to/image.jpg" // relative path to source media root or aboslute URL (e.g. http)
     },
     {
       "id": 6,
@@ -134,7 +134,6 @@ Example: 1 publication, 2 sections, 1 document (in both sections) with attached 
   ]
 }
 ```
-##Notes##
 
 
 ### Alternative Structure ###
@@ -285,9 +284,17 @@ Possible policies:
 * d) Ignore: ignore object
 * e) Update: merge relations and update data
 
-#### Media file import ####
+#### Media files import ####
 
-* a) Media filesystem is copied in a new folder ```MEDIA_ROOT/import-<timestamp>/ ```.
-* b) Upload each single media using BEdita API
+Media files path of objects may be absolute URLS (http/https mainly) or relative filesystem paths.
+We may define a source media root as import parameter like **sourceMediaRoot** that could also be an http URL (e.g. media Url of another BEdita instance) and have a default value like ```TMP / media-import ```
 
-Solution a) seems straight, faster than b).
+Relative file paths are assume to be found in **sourceMediaRoot**.
+
+Every file can be imported in two ways:
+ 1. (default) like in BEdita media upload: path will be changed, to avoid too many files/dirs in same dir, file names become url friendly
+ 2. files are simply copied preserving relative url from one root to the other (option: 'preservePaths') 
+
+#### Media files export ####
+
+Media files are exported to a **destMediaRoot** that could be an export parameter or a default path like ```TMP / media-export ``` that should be cleaned up at the beginning
