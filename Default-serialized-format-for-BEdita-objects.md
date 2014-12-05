@@ -9,6 +9,8 @@
 
 Example: 1 publication, 2 sections, 1 document (in both sections) with attached image, 1 custom type object.
 
+**Note**: this JSON example contains comments for documentation purposes only, comments are not supported by JSON standard and must not be used in actual JSON files.
+
 ```
 {
 
@@ -132,6 +134,8 @@ Example: 1 publication, 2 sections, 1 document (in both sections) with attached 
   ]
 }
 ```
+##Notes##
+
 
 ### Alternative Structure ###
 
