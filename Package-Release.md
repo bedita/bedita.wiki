@@ -57,5 +57,5 @@ To prepare BEdita release package follow these steps:
  git branch 3-corylus
  git push origin 3-corylus
  ```
-1. once the tag is pushed, go to https://github.com/bedita/bedita/releases and create a release linked to that tag and referred @ relative branch. **First of all choose branch then tag** because if you choose tag branch isn't visible anymore.
+1. once the tag is pushed, go to https://github.com/bedita/bedita/releases and create a release linked to that tag and referred @ relative branch. **First of all choose branch then tag** because if you choose tag the branch isn't visible anymore.
 Upload the package *tar.gz* to the release just created. The release description (usually similar to bedita.com news) has to contain a link to change log (on Github choose the right branch navigate to CHANGES.md, click on it and copy the link next to the related title)
