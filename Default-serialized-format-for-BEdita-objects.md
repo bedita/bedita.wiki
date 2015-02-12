@@ -74,7 +74,16 @@ Example: 1 publication, 2 sections, 1 document (in both sections) with attached 
     {
       "id": 4,
       "objectType": "document",
-      "parents": [2, 3],
+      "parents": [
+            {
+                  "id": 2,
+                  "priority": 1 // optional
+            },
+            {
+                  "id": 3,
+                  "priority": 99 // optional
+            }
+      ],
       "title": "Document Title",
       "description": "Document Description",
 
