@@ -40,11 +40,13 @@ Example: 1 publication, 2 sections, 1 document (in both sections) with attached 
     "sections": [
       {
         "id":2,
-        "parent": 1
+        "parent": 1,
+        "priority": 1 // optional
       },
       {
         "id":3,
-        "parent": 1
+        "parent": 1,
+        "priority": 2 // optional
       }
     ]
   },
