@@ -11,7 +11,7 @@ Example: 1 publication, 2 sections, 1 document (in both sections) with attached 
 
 **Note**: this JSON example contains comments for documentation purposes only, comments are not supported by JSON standard and must not be used in actual JSON files.
 
-```
+```javascript
 {
 
   // config data
@@ -151,7 +151,7 @@ Example: 1 publication, 2 sections, 1 document (in both sections) with attached 
 
 Evaluate if it's better. Changes involve only objects (it uses id as key) and relations (it uses switch as key)
 
-```
+```javascript
 "objects": {
 
     1: {
@@ -180,90 +180,116 @@ Evaluate if it's better. Changes involve only objects (it uses id as key) and re
 ## XML Example ##
 This is an early draft. The XML format aims to be as similar as possible to the JSON standard, as it will be automatically converted into the JSON format, then imported as that.
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<bedita>
+<bedita xmlns:bedita="http://bedita.com/bedita">
 	<tree>
-		<root id="1" />
+		<roots bedita:array="array">1</roots>
 
-		<section id="2" parent="1" />
-		<section id="3" parent="1" />
+		<sections bedita:array="array">
+			<id>2</id>
+			<parent>1</parent>
+			<priority>1</priority>
+		</sections>
+		<sections bedita:array="array">
+			<id>3</id>
+			<parent>1</parent>
+			<priority>2</priority>
+		</sections>
 	</tree>
 
-	<objects>
-		<object id="1" type="area">
-			<title>Publication Title</title>
-			<description>Publication Description</description>
-		</object>
-		<object id="2" type="section">
-			<title>First Section</title>
-			<description>First Section Description</description>
-		</object>
-		<object id="3" type="section">
-			<title>Second Section</title>
-			<description>Second Section Description</description>
-		</object>
-
-		<object id="4" type="document" parents="1 2">
-			<title>Document Title</title>
-			<description>
+	<objects bedita:array="array">
+		<id>1</id>
+		<objectType>area</objectType>
+		<title>Publication Title</title>
+		<description>Publication Description</description>
+	</objects>
+	<objects bedita:array="array">
+		<id>2</id>
+		<objectType>section</objectType>
+		<title>First Section</title>
+		<description>First Section Description</description>
+	</objects>
+	<objects bedita:array="array">
+		<id>3</id>
+		<objectType>section</objectType>
+		<title>Second Section</title>
+		<description>Second Section Description</description>
+	</objects>
+	<objects bedita:array="array">
+		<id>4</id>
+		<objectType>document</objectType>
+		<title>Document Title</title>
+		<description>
 <![CDATA[
 <p>
 	HTML <i>Document</i> Description.
 </p>
 ]]>
-			</description>
+		</description>
 
-			<!-- Custom defined properties. -->
-			<custom-properties type="xml">
-				<custom-prop-1>Value 1</custom-prop-1>
+		<!-- Custom defined properties. -->
+		<customProperties bedita:array="array">
+			<name>custom-prop-1</name>
+			<value>Value 1</value>
+		</customProperties>
+		<customProperties bedita:array="array">
+			<name>custom-prop-2</name>
+			<value><![CDATA[{"a": "A", "b": ["B", "BB"]}]]></value>
+		</customProperties>
+	</objects>
+	<objects bedita:array="array">
+		<id>5</id>
+		<objectType>image</objectType>
+		<title>Image Title</title>
+		<description>Image Description</description>
+		<uri>/path/to/image.jpg</uri>
 
-				<custom-prop-2>
-					<a>A</a>
+		<!-- Custom defined properties. -->
+		<customProperties bedita:array="array">
+			<name>prop1</name>
+			<value>123</value>
+		</customProperties>
+		<customProperties bedita:array="array">
+			<name>prop2</name>
+			<value><![CDATA[[1, 2, 3]]]></value>
+		</customProperties>
+	</objects>
+	<objects bedita:array="array">
+		<id>6</id>
+		<objectType>custom_type</objectType>
+		<title>Custom Title</title>
+		<description>Custom Description</description>
 
-					<b>B</b>
-					<b>BB</b>
-				</custom-prop-2>
-				<!--
-					This will be automatically JSON-ified as:
-					{"customProp1": "Value 1", "customProp2": {"a": "A", "b": ["B", "BB"]}}
-				-->
-			</custom-properties>
-		</object>
-		<object id="5" type="image">
-			<title>Image Title</title>
-			<description>Image Description</description>
-			<uri>/path/to/image.jpg</uri>
-
-			<!-- Custom defined properties. -->
-			<custom-properties type="json"><![CDATA[{"prop1": 123, "prop2": [1, 2, 3]}]]></custom-properties>
-		</object>
-		<object id="6" type="custom_type">
-			<title>Custom Title</title>
-			<description>Custom Description</description>
-
-			<!-- Custom model properties. -->
-			<new-string-property>custom value</new-string-property>
-			<new-int-property>12345</new-int-property>
-		</object>
+		<!-- Custom model properties. -->
+		<new-string-property>custom value</new-string-property>
+		<new-int-property>12345</new-int-property>
 	</objects>
 
 	<relations>
-		<attach id-left="4" id-right="5" priority="1" type="xml">
-			<param-key-1>1234</param-key-1>
-
-			<param-array-2>array value 1</param-array-2>
-			<param-array-2>array value 2</param-array-2>
-			<!--
-				This will be automatically JSON-ified as:
-				{"paramKey1": 1234, "paramArray2": ["array value 1", "array value 2"]}
-			-->
+		<attach bedita:array="array">
+			<idLeft>4</idLeft>
+			<idRight>5</idRight>
+			<priority>1</priority>
+			<params>
+				<param-key-1>1234</param-key-1>
+				<param-array-2><![CDATA[["array value 1", "array value 2"]]]></param-array-2>
+			</params>
 		</attach>
 
-		<seealso id-left="4" id-right="6" type="json"><![CDATA[{"key": "val"}]]></seealso>
+		<seealso bedita:array="array" type="json">
+			<idLeft>4</idLeft>
+			<idRight>6</idRight>
+			<params>
+				<key>val</key>
+			</params>
+		</seealso>
 
 		<!-- This relation has no priority nor parameters: -->
-		<custom-relation id-left="6" id-right="5"></custom-relation>
+		<custom-relation bedita:array="array">
+			<idLeft>6</idLeft>
+			<idRight>5</idRight>
+		</custom-relation>
 	</relations>
 </bedita>
 ```
