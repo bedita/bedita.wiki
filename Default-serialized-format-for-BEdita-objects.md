@@ -41,7 +41,8 @@ Example: 1 publication, 2 sections, 1 document (in both sections) with attached 
       {
         "id":2,
         "parent": 1,
-        "priority": 1 // optional
+        "priority": 1, // optional
+        "menu": 1 // optional, default 1
       },
       {
         "id":3,
@@ -79,7 +80,8 @@ Example: 1 publication, 2 sections, 1 document (in both sections) with attached 
       "parents": [
             {
                   "id": 2,
-                  "priority": 1 // optional
+                  "priority": 1, // optional
+                  "menu": 0 // optional, default 0
             },
             {
                   "id": 3,
