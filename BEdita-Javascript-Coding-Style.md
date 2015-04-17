@@ -6,6 +6,7 @@ This is document is a modified version of https://github.com/rwaldron/idiomatic.
  * [Beautiful Syntax](#spacing)
  * [Practical Style](#practical)
  * [Naming](#naming)
+ * [Chaining] (#chaining)
 
 1. <a name="whitespace">Whitespace</a>
   - Never mix spaces and tabs.
@@ -293,6 +294,35 @@ This is document is a modified version of https://github.com/rwaldron/idiomatic.
     SYMBOLIC_CONSTANTS_LIKE_THIS;
 
     ```
+
+7. <a name="chaining">Chaining</a>
+
+ From [jQuery style guide](https://contribute.jquery.org/style-guide/js/#chained-method-calls): 
+> when a chain of method calls is too long to fit on one line, there must be one call per line, with the first call on a separate line from the object the methods are called on.
+> If the method changes the context, an extra level of indentation must be used.
+
+ ```javascript
+ // Bad
+ func1().func2().func3().func4();
+
+ // Good
+
+ // two functions can be placed consecutively
+ func1().func2(); 
+
+ // three or more functions (chain on new line with indentation)
+ func1()
+     .func2()
+     .func3()
+     .func4();
+
+ // jQuery example changing context
+ $('#foo')
+    .addClass('bar')
+    .children()
+        .css('background-color', 'red')
+ ```
+
 
 ----------
 
