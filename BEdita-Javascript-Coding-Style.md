@@ -320,7 +320,7 @@ This is document is a modified version of https://github.com/rwaldron/idiomatic.
  $('#foo')
     .addClass('bar')
     .children()
-        .css('background-color', 'red')
+        .css('background-color', 'red');
  ```
 
 
