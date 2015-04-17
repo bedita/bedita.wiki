@@ -40,9 +40,11 @@ Example: 1 publication, 2 sections, 1 document (in both sections) with attached 
     "sections": [
       {
         "id":2,
+        "menu": 1, // optional, default 1
         "parent": 1,
         "priority": 1, // optional
-        "menu": 1 // optional, default 1
+        "priority_order": "asc", // optional
+        "syndicate": "off" // optional
       },
       {
         "id":3,
