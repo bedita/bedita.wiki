@@ -260,7 +260,7 @@ where name can be the object id or the object nickname.
 
 ### Get a list of related objects /object/:name/:kinship
 
-Return a list of objects related to *:name* object via *:kinship* relation.
+Return a list of objects related to *:name* object via *:kinship* parental relation.
 *:kinship* value can be 'ancestors' (not supported yet), 'parents' (not supported yet), 'children', 'descendants', 'siblings'
 
 **Request type: GET**
