@@ -257,3 +257,43 @@ where name can be the object id or the object nickname.
     "url": "api/objects/218932"
 }
 ```
+
+### Get a list of related objects /object/:name/:kinship
+
+Return a list of objects related to *:name* object via *:kinship* relation.
+*:kinship* value can be 'ancestors' (not supported yet), 'parents' (not supported yet), 'children', 'descendants', 'siblings'
+
+**Request type: GET**
+
+```
+{
+    "api": "objects",
+    "data": {
+        "objects": [
+            {
+                "id": 100,
+                "title": "my title",
+                ...
+            },
+            {
+                "id": 42,
+                "title": "other title",
+                ...
+            },
+            ...
+        ],
+        "related": {
+            ...
+        }
+    },
+    "method": "get",
+    "paging": {
+        "page": 1,
+        "total_page": 10,
+        "total": 50,
+        "limit": 5
+    },
+    "params": [],
+    "url": "api/objects/1/children"
+}
+```
