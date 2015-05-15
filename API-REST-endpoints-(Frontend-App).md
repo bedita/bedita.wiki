@@ -8,7 +8,7 @@
 
 # Authentication
 
-## /auth
+## endpoint: /auth
 
 It used to retrieve an `access_token` to access protected items, renew `access_token` and remove permissions. The `access_token` is a Json Web Token.
 
@@ -128,7 +128,7 @@ Calling /auth in GET using the access_token return the updated 'expires_in' time
 
 # Objects
 
-## /objects
+## endpoint: /objects
 
 It used to get a BEdita object or a set of objects.
 
