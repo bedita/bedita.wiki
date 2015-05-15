@@ -20,14 +20,7 @@ Router::connect('/your/api/address/*', array('controller' => 'api', 'action' => 
 ```
 
 That's all!
-***
-### Do you need Session API?
-Just remember to configure your frontend in order to prevent the session autostart. Edit your `core.php` file:
-```php
-Configure::write('Session.start', false);
-```
 
-***
 ### Old frontend version
 
 After [#570](https://github.com/bedita/bedita/issues/570) we have implemented a new (and better) way to handle Exceptions. Remember to update your frontend `index.php` file:
