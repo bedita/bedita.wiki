@@ -1,6 +1,6 @@
 # Default endpoints
 
-* [/auth](#Authentication)
+* [/auth](#authentication)
 * /objects
 * /me
 * /poster
@@ -109,7 +109,7 @@ Calling /auth in GET using the access_token return the updated 'expires_in' time
  
  **Request type: DELETE**
  
- Now if the rfresh token is deleted it respond as HTTP 200 and the payload
+ Now if the refresh token is deleted it respond as HTTP 200 and the payload
  
  ```
  {
@@ -124,3 +124,136 @@ Calling /auth in GET using the access_token return the updated 'expires_in' time
  ```
  
  but it could be changed in a HTTP 204 without payload... to decide.
+
+
+# Objects
+
+## /objects
+
+It used to get a BEdita object or a set of objects.
+
+### Get an object /object/:name
+
+where name can be the object id or the object nickname.
+
+**Request type: GET**
+
+```
+{
+    "api": "objects",
+    "data": {
+        "object": {
+            "id": 218932,
+            "start_date": "2015-01-08T00:00:00+0100",
+            "end_date": null,
+            "subject": null,
+            "abstract": null,
+            "body": "This is the body text",
+            "object_type_id": 22,
+            "created": "2015-01-30T10:04:49+0100",
+            "modified": "2015-05-08T12:59:49+0200",
+            "title": "hello world",
+            "nickname": "hello-world",
+            "description": "the description",
+            "valid": true,
+            "lang": "eng",
+            "rights": "",
+            "license": "",
+            "creator": "",
+            "publisher": "",
+            "note": null,
+            "comments": "off",
+            "publication_date": "2015-01-08T00:00:00+0100",
+            "languages": {
+                "ita": {
+                    "title": "ciao mondo"
+                }
+            },
+            "relations": {
+                "attach": [
+                    {
+                        "id_right": 218812,
+                        "params": {
+                            "label": "lorem ipsum"
+                        },
+                        "priority": 1
+                    },
+                    {
+                        "id_right": 218931,
+                        "params": {
+                            "label": "lorem"
+                        },
+                        "priority": 2
+                    }
+                ]
+            },
+            "relations_count": {
+                "attach": 2
+            },
+            "object_type": "Document",
+            "authorized": true,
+            "free_access": true,
+            "custom_properties": {
+                "bookpagenumber": "12",
+                "number": "8"
+            },
+            "geo_tags": [
+                {
+                    "id": 68799,
+                    "object_id": 218932,
+                    "latitude": 44.4948179,
+                    "longitude": 11.33969,
+                    "address": "via Rismondo 2, Bologna",
+                    "gmaps_lookats": {
+                        "zoom": 16,
+                        "mapType": "k",
+                        "latitude": 44.4948179,
+                        "longitude": 11.33969,
+                        "range": 44052.931589613
+                    }
+                }
+            ],
+            "tags": [
+                {
+                    "label": "tag one",
+                    "name": "tag-one"
+                },
+                {
+                    "label": "tag two",
+                    "name": "tag-two"
+                }
+            ],
+            "categories": [
+                {
+                    "id": 266,
+                    "area_id": null,
+                    "label": "category one",
+                    "name": "category-one"
+                },
+                {
+                    "id": 323,
+                    "area_id": null,
+                    "label": "category two",
+                    "name": "category-two"
+                }
+            ]
+        },
+        "related": {
+            "218812": {
+                "id": 218812,
+                "title": "other title",
+                ...
+            },
+            "218810": {
+                "id": 218810,
+                "title": "ugh",
+                ...
+            },
+            ...
+        }
+    },
+    "method": "get",
+    "params": [],
+    "url": "api/objects/218932"
+}
+```
