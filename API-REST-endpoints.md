@@ -18,7 +18,7 @@ Parameters
 }
 ```
 
-If user is validate return return the JWT, the time to expire and the refresh_token useful to renew the JWT
+If user is validate return return the JWT, the time to expire (in seconds) and the refresh_token useful to renew the JWT
 
 ```
 {
@@ -45,6 +45,7 @@ or as query url ```/api/endpoint?access_token=eyJ0eXAi.....```
 ### Renew the access token
 
 If the access token was expired you need to generate a new one started by refresh token.
+*In this case do not pass the expired access token*
 
 **Request type: POST**
 
@@ -72,3 +73,46 @@ If refresh token is valid it returns the new access token
     "url": "api/auth"
 }
 ```
+
+### Get the updated time to access token expiration
+
+Calling /auth in GET using the access_token return the updated 'expires_in' time.
+
+**Request type: GET**
+ 
+ It returns
+ 
+ ```
+ {
+    "api": "auth",
+    "data": {
+        "access_token": "rftJasd3.....",
+        "expires_in": 48
+    },
+    "method": "get",
+    "params": [ ],
+    "url": "api/auth"
+ }
+ ```
+ 
+### Revoking a refresh token
+ 
+ In order to invalidate an access_token you need to remove it from client and revoke the refresh token
+ 
+ **Request type: DELETE**
+ 
+ Now if the rfresh token is deleted it respond as HTTP 200 and the payload
+ 
+ ```
+ {
+    "api": "auth",
+    "data": {
+        "logout": true
+    },
+    "method": "delete",
+    "params": [ ],
+    "url": "api/auth"
+ }
+ ```
+ 
+ but it could be changed in a HTTP 204 without payload... to decide.
