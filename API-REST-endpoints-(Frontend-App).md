@@ -1,3 +1,11 @@
+# Default endpoints
+
+* [/auth](#Authentication)
+* /objects
+* /me
+* /poster
+
+
 # Authentication
 
 ## /auth
