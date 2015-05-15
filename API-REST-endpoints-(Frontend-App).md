@@ -258,6 +258,8 @@ where name can be the object id or the object nickname.
 }
 ```
 
+If *:name* corresponds to a **section** or a **publication** then `data.object.children` with the list of children ids is added. The children details were placed in `data.object.related`.
+
 ### Get a list of related objects /object/:name/:kinship
 
 Return a list of objects related to *:name* object via *:kinship* parental relation.
