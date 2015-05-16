@@ -16,7 +16,7 @@ class ApiController extends ApiBaseController {
 ?>
 ```
 
-- define `$config['api']['baseUrl']` with your API url. If you have update the `routes.php` in your `config` path, you are now ok, otherwise:
+- define `$config['api']['baseUrl']` with your API url. If you have updated the `routes.php` in your `config` path, you are now ok, otherwise:
 
 - create a new route rule in your frontend 
 
