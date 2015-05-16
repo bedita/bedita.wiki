@@ -32,3 +32,4 @@ if (isset($_GET['url']) && $_GET['url'] === 'favicon.ico') {
 	$Dispatcher->dispatch();
 }
 ```
+Also make sure you have defined ```views/errors/error.tpl``` in your frontend for generic error handling. 
