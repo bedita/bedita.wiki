@@ -3,6 +3,7 @@ In order to enable the API on your frontend, you have to:
 
 - checkout the branch [issue/558-api-rest](https://github.com/bedita/bedita/tree/issue/558-api-rest)
 - create a new Api Controller in your frontend
+
 ```php
 <?php
 
@@ -14,16 +15,19 @@ class ApiController extends ApiBaseController {
 
 ?>
 ```
+
+- define `$config['api']['baseUrl']` with your API url. If you have update the `routes.php` in your `config` path, you are now ok, otherwise:
+
 - create a new route rule in your frontend 
-```php
-Router::connect('/your/api/address/*', array('controller' => 'api', 'action' => 'route'));
-```
+
+		Router::connect('/your/api/address/*', array('controller' => 'api', 'action' => 'route'));
 
 That's all!
 
 ### Old frontend version
 
 After [#570](https://github.com/bedita/bedita/issues/570) we have implemented a new (and better) way to handle Exceptions. Remember to update your frontend `index.php` file:
+
 ```php
 if (isset($_GET['url']) && $_GET['url'] === 'favicon.ico') {
 	return;
@@ -32,4 +36,5 @@ if (isset($_GET['url']) && $_GET['url'] === 'favicon.ico') {
 	$Dispatcher->dispatch();
 }
 ```
+
 Also make sure you have defined ```views/errors/error.tpl``` in your frontend for generic error handling. 
