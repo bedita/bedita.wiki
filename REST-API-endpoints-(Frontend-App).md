@@ -18,17 +18,19 @@ It used to retrieve an `access_token` to access protected items, renew `access_t
 
 Parameters
 
-```
+```json
 {
-    username: 'test',
-    password: 'test',
-    grant_type: 'password' // optional, it's the default
+    "username": "test",
+    "password": "test",
+    "grant_type": "password"
 }
 ```
 
+`grant_type` is optional because it is the default used if no one is passed.
+
 If user is validated the response will contain the JWT, the time to expire (in seconds) and the refresh_token useful to renew the JWT
 
-```
+```json
 {
     "api": "auth",
     "data": {
@@ -59,16 +61,16 @@ If the access token was expired you need to generate a new one started by refres
 
 Parameters
 
-```
+```json
 {
-    grant_type: "refresh_token",
-    refresh_token: "51a3f718e7abc712e421f64ea497a323aea4e76f"
+    "grant_type": "refresh_token",
+    "refresh_token": "51a3f718e7abc712e421f64ea497a323aea4e76f"
 }
 ```
 
 If refresh token is valid it returns the new access token
 
-```
+```json
 {
     "api": "auth",
     "data": {
@@ -90,7 +92,7 @@ Calling /auth in GET using the access_token return the updated 'expires_in' time
  
  It returns
  
- ```
+ ```json
  {
     "api": "auth",
     "data": {
@@ -111,7 +113,7 @@ Calling /auth in GET using the access_token return the updated 'expires_in' time
  
  Now if the refresh token is deleted it respond as HTTP 200 and the payload
  
- ```
+ ```json
  {
     "api": "auth",
     "data": {
@@ -140,7 +142,7 @@ Every object can have relations with other objects. The list of objects related 
 
 **Request type: GET**
 
-```
+```json
 {
     "api": "objects",
     "data": {
@@ -269,7 +271,7 @@ Return a list of objects related to *:name* object via *:kinship* parental relat
 
 **Request type: GET**
 
-```
+```json
 {
     "api": "objects",
     "data": {
