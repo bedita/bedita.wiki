@@ -1,7 +1,7 @@
 # Default endpoints
 
 * [/auth](#authentication)
-* /objects
+* [/objects](#objects)
 * /me
 * /poster
 
