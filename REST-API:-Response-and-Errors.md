@@ -70,3 +70,4 @@ where:
 * `details` is the error detail
 * `moreInfo` is the url to error documentation (not implemented)
 * `url` is the url that has responded with the error
+
