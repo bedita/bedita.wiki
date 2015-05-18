@@ -134,7 +134,9 @@ It used to get a BEdita object or a set of objects.
 
 ### Get an object /object/:name
 
-where name can be the object id or the object nickname.
+where name can be the object id or the object nickname. Note that the response data fields can change depending of BEdita object type exposed so you could see more or less fields respect to example below.
+
+Every object can have relations with other objects. The list of objects related is in `data.object.relations.<relation_name>` where are explicited `id_right` (the id of related object), `params` and `priority` fields. The related objects detail is found in `data.related` where every key corresponds to `id_right` seen above.
 
 **Request type: GET**
 
