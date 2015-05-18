@@ -10,7 +10,7 @@
 
 ## endpoint: /auth
 
-It used to retrieve an `access_token` to access protected items, renew `access_token` and remove permissions. The `access_token` is a Json Web Token.
+It used to retrieve an `access_token` to access protected items, renew `access_token` and remove permissions. The `access_token` is a [Json Web Token](http://jwt.io) ([IETF](https://tools.ietf.org/html/draft-ietf-oauth-json-web-token-32)) .
 
 ### Obtain an access token
 
@@ -26,7 +26,7 @@ Parameters
 }
 ```
 
-If user is validate return return the JWT, the time to expire (in seconds) and the refresh_token useful to renew the JWT
+If user is validated the response will contain the JWT, the time to expire (in seconds) and the refresh_token useful to renew the JWT
 
 ```
 {
@@ -103,7 +103,7 @@ Calling /auth in GET using the access_token return the updated 'expires_in' time
  }
  ```
  
-### Revoking a refresh token
+### Revoking a refresh token /auth/:refresh_token
  
  In order to invalidate an access_token you need to remove it from client and revoke the refresh token
  
