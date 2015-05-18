@@ -1,5 +1,7 @@
 # Default endpoints
 
+A frontend app enabled to consume REST API exposes a set of default endpoints:
+
 * [/auth](#authentication)
 * [/objects](#objects)
 * /me
