@@ -1,30 +1,60 @@
 ## Enable the API
-In order to enable the API on your frontend, you have to:
 
-- checkout the branch [issue/558-api-rest](https://github.com/bedita/bedita/tree/issue/558-api-rest)
-- create a new Api Controller in your frontend
+To use REST API in your frontend app you need the next BEdita 3.6.0 version. You can already test it using the branch 3-corylus.
 
-```php
-<?php
+### Enable API on new frontend app
 
-require(BEDITA_CORE_PATH . DS . 'controllers' . DS . 'api_base_controller.php');
+- from shell
+ ```bash
+ $ cd /path/to/bedita
+ $ ./cake.sh frontend init
+ ```
 
-class ApiController extends ApiBaseController {
-    //...
+- in `app/config/frontend.ini.php` define `$config['api']['baseUrl']` with your API base url.
+
+That's all! You are ready to consume the API!
+
+Point the browser to your API url and you should see the "Hello world" message
+
+```json
+{
+    "message": "Hello World!"
 }
-
-?>
 ```
 
-- define `$config['api']['baseUrl']` with your API url. If you have updated the `routes.php` in your `config` path, you are now ok, otherwise:
 
-- create a new route rule in your frontend 
+***
 
-		Router::connect('/your/api/address/*', array('controller' => 'api', 'action' => 'route'));
+
+### Enable API on old frontend app
+
+- create a new Api Controller in your frontend
+
+ ```php
+ <?php
+ 
+ require(BEDITA_CORE_PATH . DS . 'controllers' . DS . 'api_base_controller.php');
+ 
+ class ApiController extends ApiBaseController {
+     //...
+ }
+
+ ```
+
+- in `app/config/frontend.ini.php` define `$config['api']['baseUrl']` with your API base url.
+
+- edit `app/config/routes.php` putting
+
+ ```php
+ $apiBaseUrl = Configure::read('api.baseUrl');
+ if (!empty($apiBaseUrl) && is_string($apiBaseUrl)) {
+     Router::connect($apiBaseUrl . '/*', array('controller' => 'api', 'action' => 'route'));
+ }
+```
+
+ above `Router::connect('/*', array('controller' => 'pages', 'action' => 'route'));`
 
 That's all!
-
-### Old frontend version
 
 After [#570](https://github.com/bedita/bedita/issues/570) we have implemented a new (and better) way to handle Exceptions. Remember to update your frontend `index.php` file:
 
@@ -32,7 +62,7 @@ After [#570](https://github.com/bedita/bedita/issues/570) we have implemented a 
 if (isset($_GET['url']) && $_GET['url'] === 'favicon.ico') {
 	return;
 } else {
-	$Dispatcher=new Dispatcher();
+	$Dispatcher = new Dispatcher();
 	$Dispatcher->dispatch();
 }
 ```
