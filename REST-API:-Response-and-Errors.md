@@ -17,7 +17,7 @@ where:
 * `api` is the endpoint called
 * `data` is an object containing all data requested
 * `method` is the HTTP verb used in the request
-* `params` contains all url query params used in the request
+* `params` contains all query url params used in the request
 * `url` is the complete url requested (basepath + endpoint + other)
 
 Other meta data can be placed inside response object, for example `paging` useful to paginate results:
