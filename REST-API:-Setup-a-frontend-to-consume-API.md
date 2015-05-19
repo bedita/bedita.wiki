@@ -10,7 +10,12 @@ To use REST API in your frontend app you need the next BEdita 3.6.0 version. You
  $ ./cake.sh frontend init
  ```
 
-- in `app/config/frontend.ini.php` define `$config['api']['baseUrl']` with your API base url.
+- in `app/config/frontend.ini.php` define `$config['api']['baseUrl']` with your API base url, for example
+ ```php
+ $config['api'] = array(
+    'baseUrl' => '/api/v1'
+ );
+ ```
 
 That's all! You are ready to consume the API!
 
