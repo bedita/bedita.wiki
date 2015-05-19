@@ -1,6 +1,6 @@
 ## Enable the API
 
-To use REST API in your frontend app you need the next BEdita 3.6.0 version. You can already test it using the branch 3-corylus.
+To use REST API in your frontend app you need the next BEdita 3.6.0 version. You can already test it using 3-corylus branch.
 
 ### Enable API on new frontend app
 
