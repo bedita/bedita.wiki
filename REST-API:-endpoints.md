@@ -12,7 +12,17 @@ A frontend app enabled to consume REST API exposes a set of default endpoints:
 
 ## endpoint: /auth
 
-It used to retrieve an `access_token` to access protected items, renew `access_token` and remove permissions. The `access_token` is a [Json Web Token](http://jwt.io) ([IETF](https://tools.ietf.org/html/draft-ietf-oauth-json-web-token-32)) .
+It used to retrieve an `access_token` to access protected items, renew `access_token` and remove permissions. The `access_token` is a [Json Web Token](http://jwt.io) ([IETF](https://tools.ietf.org/html/draft-ietf-oauth-json-web-token-32)).
+
+**Important**
+
+Because of JWT is digital signed using `'Security.salt'` you should always remember to change it in `app/config/core.php` file:
+
+```php
+Configure::write('Security.salt', 'my-security-random-string');
+```
+
+It is possible to invalidate all `access_token` released simply changing that value.
 
 ### Obtain an access token
 
