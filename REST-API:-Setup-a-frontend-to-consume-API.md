@@ -27,11 +27,14 @@ Configure::write('Security.salt', 'my-security-random-string');
 
 That's all! You are ready to consume the API!
 
-Point the browser to your API url and you should see the "Hello world" message
+Point the browser to your API base url and you should see the list of endpoints available, for example
 
 ```json
 {
-    "message": "Hello World!"
+    "auth": "http://example.com/api/v1/auth",
+    "me": "http://example.com/api/v1/me",
+    "objects": "http://example.com/api/v1/objects",
+    "poster": "http://example.com/api/v1/poster"
 }
 ```
 
