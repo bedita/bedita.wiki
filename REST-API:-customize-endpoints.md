@@ -36,15 +36,17 @@ The `setData()` method takes care of put `$friendsList` array inside response `d
 
 # Blacklist endpoints
 
-In some situations you couldn't want to expose those endpoints, so in order to disable default endpoints it is possible to define a blacklist of them. 
-Calling those endpoints the response will be a 405 http error (Method Not Allowed).
+In some situations you will not want to expose some or all default endpoints, so in order to disable them it is possible to define a blacklist. 
+After that calling those endpoints the response will be a **405 HTTP error status code** (Method Not Allowed).
 
-In your `ApiController` override `$blacklistEndPoints` and, for example, to blacklist 'auth' and 'objects' endpoints
+For example to blacklist 'auth' and 'objects' endpoints, in your `ApiController` override `$blacklistEndPoints` writing
 
 ```php
 protected $blacklistEndPoints = array('auth', 'objects');
 ```
 
-Now, pointing to API base url you shouldn't see `/auth` and `/objects` endpoints anymore.
+Now, pointing to API base url you shouldn't see 'auth' and 'objects' endpoints anymore.
+
+Pointing to them directly and you will receive a 405 HTTP error.
 
 # Enable special object types endpoints
