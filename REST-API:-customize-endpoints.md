@@ -1,4 +1,4 @@
-# Custom endpoints
+## Custom endpoints
 
 Once you have enabled a frontend to consume API you have a set of default endpoints visible pointing the browser to your API base url.
 
@@ -34,10 +34,10 @@ The `setData()` method takes care of put `$friendsList` array inside response `d
 }
 ```
 
-# Blacklist endpoints
+## Blacklist endpoints
 
 In some situations you will not want to expose some or all default endpoints, so in order to disable them it is possible to define a blacklist. 
-After that calling those endpoints the response will be a **405 HTTP error status code** (Method Not Allowed).
+After that calling those endpoints the response will be a **405** HTTP error status code (Method Not Allowed).
 
 For example to blacklist 'auth' and 'objects' endpoints, in your `ApiController` override `$blacklistEndPoints` writing
 
@@ -49,4 +49,14 @@ Now, pointing to API base url you shouldn't see 'auth' and 'objects' endpoints a
 
 Pointing to them directly and you will receive a 405 HTTP error.
 
-# Enable special object types endpoints
+## Enable special object types endpoints
+
+If you need you can also enable some special endpoint disabled by default. Those endpoints refer to BEdita object types mapping them to their pluralize form. So if you want to enable `/documents` end `/galleries` endpoints you have to edit `ApiController`
+
+```php
+protected $whitelistObjectTypes = array('document', 'gallery');
+```
+
+These special endpoints automatically filter response objects through the object type related.
+
+Again go to API base url to see 'documents' and 'galleries' added to endpoints list.
