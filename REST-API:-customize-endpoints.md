@@ -1,6 +1,6 @@
 ## Custom endpoints
 
-Once you have enabled a frontend to consume API you have a set of default endpoints visible pointing the browser to your API base url.
+Once you have enabled a frontend to consume API you have a set of default available endpoints visible pointing the browser to your API base url.
 
 Very often you would want to define other endpoints to serve your custom data at clients. You can do it simply override the `$endpoints` attribute of `ApiBaseController`.
 
