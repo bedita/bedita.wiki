@@ -29,9 +29,10 @@ Other meta data can be placed inside response object, for example `paging` usefu
     "method": "get",
     "paging": {
         "page": 1,
-        "total_pages": 100,
+        "page_size": 10,
+        "page_count": 10,
         "total": 995,
-        "limit": 10
+        "total_pages": 100
     },
     "params": [],
     "url": "api/v1/objects/1/children"
@@ -41,9 +42,10 @@ Other meta data can be placed inside response object, for example `paging` usefu
 where:
 
 * `page` is the current page
-* `total_pages` is the total pages available
+* `page_size` is the page dimension
+* `page_count` is the number of items inside current page
 * `total` if the count of all items
-* `limit` is the page limit
+* `total_pages` is the total pages available
 
 # Errors
 
@@ -65,7 +67,7 @@ Every time the API thrown an error the response will be similar to
 where:
 
 * `status` is the HTTP status code
-* `code` is the API code error (not implemented)
+* `code` is the API error code (not implemented)
 * `message` is the error message
 * `details` is the error detail
 * `moreInfo` is the url to error documentation (not implemented)
