@@ -152,7 +152,7 @@ It used to get a BEdita object or a set of objects.
 
 where name can be the object id or the object nickname. Note that the response data fields can change depending of BEdita object type exposed so you could see more or less fields respect to example below.
 
-Every object can have relations with other objects. The list of objects related is in `data.object.relations.<relation_name>` where are explicited `id_right` (the id of related object), `params` and `priority` fields. The related objects detail is found in `data.related` where every key corresponds to `id_right` seen above.
+Every object can have relations with other objects. The count of objects related is in `data.object.relations.<relation_name>` where there are `count` (the number of related object) and `url` fields. The `url` is the complete API request url to get the object related, for example https://example.com/api/v1/objects/1/relations/attach
 
 **Request type: GET**
 
@@ -188,25 +188,14 @@ Every object can have relations with other objects. The list of objects related 
                 }
             },
             "relations": {
-                "attach": [
-                    {
-                        "id_right": 218812,
-                        "params": {
-                            "label": "lorem ipsum"
-                        },
-                        "priority": 1
-                    },
-                    {
-                        "id_right": 218931,
-                        "params": {
-                            "label": "lorem"
-                        },
-                        "priority": 2
-                    }
-                ]
-            },
-            "relations_count": {
-                "attach": 2
+                "attach": {
+                    "count": 8,
+                    "url": "https://example.com/api/v1/objects/1/relations/attach"
+                },
+                "seealso": {
+                    "count": 2,
+                    "url": "https://example.com/api/v1/objects/1/relations/seealso"
+                }
             },
             "object_type": "Document",
             "authorized": true,
@@ -255,19 +244,6 @@ Every object can have relations with other objects. The list of objects related 
                     "name": "category-two"
                 }
             ]
-        },
-        "related": {
-            "218812": {
-                "id": 218812,
-                "title": "other title",
-                ...
-            },
-            "218810": {
-                "id": 218810,
-                "title": "ugh",
-                ...
-            },
-            ...
         }
     },
     "method": "get",
@@ -278,10 +254,10 @@ Every object can have relations with other objects. The list of objects related 
 
 If *:name* corresponds to a **section** or a **publication** then `data.object.children` with the list of children ids is added. The children details were placed in `data.object.related`.
 
-### Get a list of related objects /object/:name/:kinship
+### Get a list of related objects /object/:name/:filterType
 
-Return a list of objects related to *:name* object via *:kinship* parental relation.
-*:kinship* value can be 'ancestors' (not supported yet), 'parents' (not supported yet), 'children', 'descendants', 'siblings'
+Return a list of objects related to *:name* object using *:filterType* filter.
+*:filterType* value can be 'ancestors' (not supported yet), 'parents' (not supported yet), 'children', 'descendants', 'siblings', 'contents' and 'sections'
 
 **Request type: GET**
 
@@ -301,17 +277,15 @@ Return a list of objects related to *:name* object via *:kinship* parental relat
                 ...
             },
             ...
-        ],
-        "related": {
-            ...
-        }
+        ]
     },
     "method": "get",
     "paging": {
         "page": 1,
-        "total_page": 10,
+        "page_size": 5,
+        "page_count": 5,
         "total": 50,
-        "limit": 5
+        "total_pages": 10
     },
     "params": [],
     "url": "api/objects/1/children"
