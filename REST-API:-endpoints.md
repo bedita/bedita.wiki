@@ -252,12 +252,27 @@ Every object can have relations with other objects. The count of objects related
 }
 ```
 
-If *:name* corresponds to a **section** or a **publication** then `data.object.children` with the list of children ids is added. The children details were placed in `data.object.related`.
+If *:name* corresponds to a **section** or a **publication** then the response will have `data.object.children` with the total count of children, count of contents, count of sections and the related url.
 
-### Get a list of related objects /object/:name/:filterType
+```json
+"children": {
+    "count": 14,
+    "url": "https://example.com/api/v1/objects/1/children",
+    "contents": {
+        "count": 12,
+        "url": "https://example.com/api/v1/objects/1/contents"
+    },
+    "sections": {
+        "count": 2,
+        "url": "https://example.com/api/v1/objects/1/sections"
+    }
+}
+```
 
-Return a list of objects related to *:name* object using *:filterType* filter.
-*:filterType* value can be 'ancestors' (not supported yet), 'parents' (not supported yet), 'children', 'descendants', 'siblings', 'contents' and 'sections'
+### Get a list of related objects /object/:name/:filter_type
+
+Return a list of objects related to *:name* object using *:filter_type* filter.
+*:filter_type* value can be 'ancestors' (not supported yet), 'parents' (not supported yet), 'children', 'descendants', 'siblings', 'contents' and 'sections'
 
 **Request type: GET**
 
