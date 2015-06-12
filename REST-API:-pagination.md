@@ -64,4 +64,4 @@ protected function custom($id) {
 }
 ```
 
-and you are sure that pagination work properly without doing anything else.
+and you are sure that pagination will work properly without doing anything else.
