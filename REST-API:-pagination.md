@@ -33,7 +33,7 @@ You can also change the page size always through GET parameter, for example `/ap
 
 See below to know how to change the default values.
 
-## Define your API pagination defaults
+## Define your API pagination default options
 
 The default values used paginating items are defined in `ApiBaseController::paginationOptions` property.
 
@@ -48,3 +48,20 @@ protected $paginationOptions = array(
 where `pageSize` is the default items per page and `maxPageSize` is the max page dimension that client can request. Requests with `page_size` greater of `maxPageSize` return a 400 HTTP error.
 
 If you want modify those defaults you can simply override that property in `ApiController`.
+
+## Paginate objects in custom endpoints
+
+When a request has `page` or `page_size` as GET parameters those are validated and `$paginationOptions` is updated to contain the requested page options. A `dim` key equal to `pageSize` is added to be ready to use in some methods as `FrontendController::loadSectionObjects()`.
+
+In this way in a 'custom' API endpoint you can simply do
+
+```php
+protected function custom($id) {
+    $result = $this->loadSectionObjects($id, $this->paginationOptions);
+    ...    
+    // format and set pagination
+    $this->setPaging($this->ApiFormatter->formatPaging($result['toolbar']));
+}
+```
+
+and you are sure that pagination work properly without doing other.
