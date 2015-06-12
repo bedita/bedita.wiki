@@ -1,0 +1,50 @@
+Requesting a list of objects by `/objects` endpoint the result will be paginated using default values that you can customize in `ApiController`.
+
+In the response you'll see tha pagination data in `paging` key
+
+```json
+{
+    "api": "objects",
+    "data": {...},
+    "method": "get",
+    "paging": {
+        "page": 1,
+        "page_size": 10,
+        "page_count": 10,
+        "total": 995,
+        "total_pages": 100
+    },
+    "params": [],
+    "url": "api/v1/objects/1/children"
+}
+```
+
+where
+
+* `page` is the current page
+* `page_size` is the items per page
+* `page_count` is the count of items in current page
+* `total` is the total items
+* `total_pages` is the total numbers of page
+
+To request a specific page simply call the endpoint passing `page` as GET parameter for example `/api/objects/1/children?page=5` to request the page 5.
+
+You can also change the page size always through GET parameter, for example `/api/objects/1/children?page_size=50` to request 50 objects per page. `page_size` can't be greater of `$paginationOptions['maxPageSize']` defined in controller. 
+
+See below to know how to change the default values.
+
+## Define your API pagination defaults
+
+The default values used paginating items are defined in `ApiBaseController::paginationOptions` property.
+
+```php
+protected $paginationOptions = array(
+    'page' => 1,
+    'pageSize' => 20,
+    'maxPageSize' => 100
+);
+```
+
+where `pageSize` is the default items per page and `maxPageSize` is the max page dimension that client can request. Requests with `page_size` greater of `maxPageSize` return a 400 HTTP error.
+
+If you want modify those defaults you can simply override that property in `ApiController`.
