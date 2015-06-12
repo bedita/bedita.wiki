@@ -272,6 +272,7 @@ If *:name* corresponds to a **section** or a **publication** then the response w
 ### Get a list of related objects /object/:name/:filter_type
 
 Return a list of objects related to *:name* object using *:filter_type* filter.
+
 *:filter_type* value can be 'ancestors' (not supported yet), 'parents' (not supported yet), 'children', 'descendants', 'siblings', 'contents' and 'sections'
 
 **Request type: GET**
