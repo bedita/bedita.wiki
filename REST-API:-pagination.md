@@ -1,4 +1,4 @@
-Requesting a list of objects by `/objects` endpoint the result will be paginated using default values that you can customize in `ApiController`.
+Requesting a list of objects by `/objects` endpoint the result will be paginated using default values that you can [customize](https://github.com/bedita/bedita/wiki/REST-API:-pagination#define-your-api-pagination-default-options) in `ApiController`.
 
 In the response you'll see tha pagination data in `paging` key
 
@@ -25,7 +25,7 @@ where
 * `page_size` is the items per page
 * `page_count` is the count of items in current page
 * `total` is the total items
-* `total_pages` is the total numbers of page
+* `total_pages` is the total numbers of pages
 
 To request a specific page simply call the endpoint passing `page` as GET parameter for example `/api/objects/1/children?page=5` to request the page 5.
 
@@ -45,7 +45,7 @@ protected $paginationOptions = array(
 );
 ```
 
-where `pageSize` is the default items per page and `maxPageSize` is the max page dimension that client can request. Requests with `page_size` greater of `maxPageSize` return a 400 HTTP error.
+where `pageSize` is the default items per page and `maxPageSize` is the max page dimension that client can request. Requests with `page_size` greater of `maxPageSize` returns a 400 HTTP error.
 
 If you want modify those defaults you can simply override that property in `ApiController`.
 
