@@ -148,7 +148,7 @@ Calling /auth in GET using the access_token return the updated 'expires_in' time
 
 It used to get a BEdita object or a set of objects.
 
-### Get an object /object/:name
+### Get an object /objects/:name
 
 where name can be the object id or the object nickname. Note that the response data fields can change depending of BEdita object type exposed so you could see more or less fields respect to example below.
 
@@ -190,11 +190,11 @@ Every object can have relations with other objects. The count of objects related
             "relations": {
                 "attach": {
                     "count": 8,
-                    "url": "https://example.com/api/v1/objects/1/relations/attach"
+                    "url": "https://example.com/api/v1/objects/1/relation/attach"
                 },
                 "seealso": {
                     "count": 2,
-                    "url": "https://example.com/api/v1/objects/1/relations/seealso"
+                    "url": "https://example.com/api/v1/objects/1/relation/seealso"
                 }
             },
             "object_type": "Document",
@@ -269,11 +269,13 @@ If *:name* corresponds to a **section** or a **publication** then the response w
 }
 ```
 
-### Get a list of related objects /object/:name/:filter_type
+### Get a list of related objects /objects/:name/:filter_type
 
 Return a list of objects related to *:name* object using *:filter_type* filter.
 
-*:filter_type* value can be 'ancestors' (not supported yet), 'parents' (not supported yet), 'children', 'descendants', 'siblings', 'contents' and 'sections'
+*:filter_type* value can be 'ancestors' (not supported yet), 'parents' (not supported yet), 'children', 'descendants', 'siblings', 'contents', 'sections' and 'relations'
+
+The response will always be an array of objects as:
 
 **Request type: GET**
 
@@ -307,3 +309,54 @@ Return a list of objects related to *:name* object using *:filter_type* filter.
     "url": "api/objects/1/children"
 }
 ```
+
+#### Get a list of children /objects/:name/children
+
+It returns the paginated children of object *:name*.
+
+#### Get a list of children /objects/:name/sections
+
+It returns the paginated children of object *:name*. The children are just sections ('section BEdita object type)
+
+#### Get a list of contents /objects/:name/contents
+
+It returns the paginated children of object *:name*. The children are other than sections.
+
+#### Get a list of descendants /objects/:name/descendants
+
+It returns the paginated descendants of object *:name*.
+
+#### Get a list of siblings /objects/:name/siblings
+
+It returns the paginated siblings of object *:name*.
+
+#### Get relations count /objects/:name/relations
+
+It returns a summary of relations information about *:name* object. It show every relation with the count and the url to get the related objects detail.
+
+```json
+{
+    "api": "objects",
+    "data": {
+        "attach": [
+            {
+                "count": 1,
+                "url": "https://example.com/objects/1/relations/attach"
+            }
+        ],
+        "seealso": [
+            {
+                "count": 2,
+                "url": "https://example.com/objects/218984/relations/seealso"
+            }
+        ]
+    },
+    "method": "get",
+    "params": [],
+    "url": "objects/1/relations"
+}
+```
+
+#### Get the related objects detail /objects/:name/relations/:relation_name
+
+It returns the paginated list of objects related by *:relation_name* to *:name* object.
