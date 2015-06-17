@@ -347,7 +347,7 @@ It returns a summary of relations information about *:name* object. It show ever
         "seealso": [
             {
                 "count": 2,
-                "url": "https://example.com/objects/218984/relations/seealso"
+                "url": "https://example.com/objects/1/relations/seealso"
             }
         ]
     },
