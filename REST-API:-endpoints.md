@@ -275,7 +275,7 @@ Return a list of objects related to *:name* object using *:filter_type* filter.
 
 *:filter_type* value can be 'ancestors' (not supported yet), 'parents' (not supported yet), 'children', 'descendants', 'siblings', 'contents', 'sections' and 'relations'
 
-The response will always be an array of objects as:
+The response will usually be an array of objects as:
 
 **Request type: GET**
 
