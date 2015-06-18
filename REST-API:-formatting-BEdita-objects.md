@@ -11,7 +11,7 @@ $result = $this->ApiFormatter->formatObject($object);
 // in $result['object'] you have the formatted object
 
 // list of objects
-$objects = $this->loadSectionObjects($id);
-$result = $this->ApiFormatter->formatObjects($objects['items']);
+$objects = $this->loadSectionObjects($id, array('itemsTogether' => true));
+$result = $this->ApiFormatter->formatObjects($objects['children']);
 // in $result['objects'] you have the formatted objects
 ```
