@@ -150,7 +150,7 @@ It used to get a BEdita object or a set of objects.
 
 ### Get an object /objects/:name
 
-where name can be the object id or the object nickname. Note that the response data fields can change depending of BEdita object type exposed so you could see more or less fields respect to example below.
+where *:name* **can be the object id or the object unique name (nickname)**. Note that the response data fields can change depending of BEdita object type exposed so you could see more or less fields respect to example below.
 
 Every object can have relations with other objects. The count of objects related is in `data.object.relations.<relation_name>` where there are `count` (the number of related object) and `url` fields. The `url` is the complete API request url to get the object related, for example https://example.com/api/v1/objects/1/relations/attach
 
