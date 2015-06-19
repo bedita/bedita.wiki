@@ -15,3 +15,11 @@ $objects = $this->loadSectionObjects($id, array('itemsTogether' => true));
 $result = $this->ApiFormatter->formatObjects($objects['children']);
 // in $result['objects'] you have the formatted objects
 ```
+
+## Help ApiFormatter to cast object fields in the right way
+
+When formatting BEdita object `ApiFormatter` asks help to related object type Model to know which fields have to be cast in the right type.
+
+## Remove unwanted fields
+
+## Keep fields that are removed by default
