@@ -338,18 +338,14 @@ It returns a summary of relations information about *:name* object. It show ever
 {
     "api": "objects",
     "data": {
-        "attach": [
-            {
-                "count": 1,
-                "url": "https://example.com/objects/1/relations/attach"
-            }
-        ],
-        "seealso": [
-            {
-                "count": 2,
-                "url": "https://example.com/objects/1/relations/seealso"
-            }
-        ]
+        "attach": {
+            "count": 1,
+            "url": "https://example.com/objects/1/relations/attach"
+        },
+        "seealso": {
+            "count": 2,
+            "url": "https://example.com/objects/1/relations/seealso"
+        }
     },
     "method": "get",
     "params": [],
