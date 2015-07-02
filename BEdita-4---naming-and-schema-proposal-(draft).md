@@ -107,6 +107,16 @@ Cake3 support?
 
 ### desing issues
 
-Object model for every item? What is an object, what is not and why?
+Object model for every item? 
+What is an object, what is not and why?
 
-Relationship model for trees, categories, tags, annotations... ?? What is not a relationship and why?
+Relationship model for trees, categories, tags, annotations... ?? 
+What is not a relationship and why?
+
+Relationship features and enhancements:
+ * ordering, priority
+ * flexible parameters, json
+ * avoid current duplications
+ * path information? like current *trees*
+ * creation/modification date?
+ * versioning information? (maybe not...)
