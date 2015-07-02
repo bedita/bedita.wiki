@@ -7,12 +7,13 @@ _bad_ names, look at http://api.bedita.net/
  * BEFile / b_e_file  => File (use namespace)
  * BEObject / b_e_object => Object (use namespace)
  * ShortNews / short_news => News
- * Area / Publication => Root ?
- * Section => Folder ?
+ * Area / Publication => same as _new Section_, Publication root of a frontend
+ * Section => Folder, Branch, Node
  * BEAppModel, BEAppObjectModel, BeditaObjectModel.... ??? ehhh???
 
 
 ### Unused / deprecated
+
  * Alias .... do we need it?
  * BannedIp / banned_ip - never used
  * Content ??
