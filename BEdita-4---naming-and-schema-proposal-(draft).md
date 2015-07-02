@@ -14,8 +14,8 @@ _bad_ names, look at http://api.bedita.net/
 
 ### Unused / deprecated
 
- * Alias .... do we need it?
- * BannedIp / banned_ip - never used
+ * ---Alias .... do we need it?---
+ * ---BannedIp / banned_ip - never used---
  * Content ??
  * FaqQuestion (???) - removed
  
