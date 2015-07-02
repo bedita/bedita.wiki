@@ -44,6 +44,18 @@ _bad_ names, look at http://api.bedita.net/
 
 ***
 
+# Engine
+
+Should we switch to Postgres?
+
+https://www.wikivs.com/wiki/MySQL_vs_PostgreSQL
+
+And what about NoSQL?
+
+https://www.digitalocean.com/community/tutorials/understanding-sql-and-nosql-databases-and-different-database-models
+
+Cake3 support?
+
 # Schema
 
 ## Tables
