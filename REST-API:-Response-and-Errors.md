@@ -35,7 +35,7 @@ Other meta data can be placed inside response object, for example `paging` usefu
         "total_pages": 100
     },
     "params": [],
-    "url": "api/v1/objects/1/children"
+    "url": "http://example.com/api/v1/objects/1/children"
 }
 ```
 
