@@ -18,7 +18,7 @@ $result = $this->ApiFormatter->formatObjects($objects['children']);
 
 ## Help ApiFormatter to cast object fields in the right way
 
-When formatting BEdita object `ApiFormatter` asks help to related object type Model to know which fields have to be cast in the right type. Basically every object type returns an array of fields that are defined in database as 'integer', 'float', 'date', 'datetime'. This array is returned from `BEAppObjectModel::apiTransformer()` method and return something similar to
+When formatting BEdita object `ApiFormatter` asks help to related object type Model to know which fields have to be cast in the right type. Basically every object type returns an array of fields that are defined in database as 'integer', 'float', 'date', 'datetime', 'boolean'. This array is returned from `BEAppObjectModel::apiTransformer()` method and it is something similar to
 
 ```php
 array(
@@ -62,7 +62,7 @@ array(
 )
 ```
 
-By default only tables that form the object chain plus 'categories', 'tags' and 'geo_tags' are automatically returned, but you can override that method to customize the result.
+By default only tables that form the object chain plus 'categories', 'tags' and 'geo_tags' are automatically returned, but that method can be overridden to customize the result.
 For example the `Event` model add to basic transformer the `DateItem` transformer:
 
 ```php
@@ -72,6 +72,11 @@ public function apiTransformer(array $options = array()) {
     return $transformer;
 }
 ```
+
+The `ApiFormatter` uses these transformers merged to common object transformer `ApiFormatterComponent::transformers['object']` to present consistent data to client. It is possible to use some special transformer types that are:
+
+* `underscoreField` that underscorize a camelcase field maintaining value unchanged
+* `integerArray` that cast to integer all array values
 
 ## Remove unwanted fields
 
