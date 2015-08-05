@@ -108,7 +108,7 @@ $config['api'] = array(
 In this way you say to `ApiFormatter` that 'description',  'title', 'name' of 'Category', 'title' of 'GeoTag' and all 'Tag' array must be cleaned from final results.
 Every time `ApiFormatter::formatObject()` or `ApiFormatter::formatObjects()` is called the data are cleaned up using `ApiFormatter::cleanObject()`.
 
-### Add fields to remove on the fly from controller
+### Add fields to remove on the fly
 
 In your `ApiController` you can decide in every moment to change which fields remove from results using `ApiFormatter::objectFieldsToRemove()` method.
 
@@ -132,3 +132,40 @@ $this->ApiFormatter->objectFieldsToRemove(array(
 ```
 
 ## Keep fields that are removed by default
+
+Sometime you could want to present to client some fields that normally are cleaned up. Likewise to what seen with fields to remove, it is possible do it from configuration or on the fly.
+
+### Add fields to keep from configuration
+
+In `config/frontend.cfg.php`
+
+```php
+$config['api'] = array(
+    'baseUrl' => '/api/v1',
+    ...
+    'formatting' => array(
+        'fields' => array(
+            // fields that should be removed to ApiFormattingComponent::objectFieldsToRemove
+            'keep' => array(
+                'fixed',
+                'ip_created',
+                'Category' => array('object_type_id', 'priority')
+            )
+        )
+    )
+);
+
+In this way you say to `ApiFormatter` that 'fixed', 'ip_created' and 'object_type_id', 'priority' of 'Category' must be preserved and presented to client.
+
+### Add fields to keep on the fly
+
+In your `ApiController`
+
+```php
+// to keep fields
+$this->ApiFormatter->objectFieldsToRemove(array(
+    'keep' => array('ip_created', 'fixed')
+));
+```
+
+It is possible to mix 'remove' and 'keep' in configuration and/or in controller.
