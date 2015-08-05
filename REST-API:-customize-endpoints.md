@@ -60,3 +60,5 @@ protected $whitelistObjectTypes = array('document', 'gallery');
 These special endpoints automatically filter response objects through the object type related.
 
 Again go to API base url to see 'documents' and 'galleries' added to endpoints list.
+
+**Note that those special endpoints work only for GET requests.**
