@@ -169,4 +169,4 @@ $this->ApiFormatter->objectFieldsToRemove(array(
 ));
 ```
 
-It is possible to mix 'remove' and 'keep' in configuration and/or in controller.
+It is possible to mix 'remove' and 'keep' options both in configuration and in controller.
