@@ -154,6 +154,7 @@ $config['api'] = array(
         )
     )
 );
+```
 
 In this way you say to `ApiFormatter` that 'fixed', 'ip_created' and 'object_type_id', 'priority' of 'Category' must be preserved and presented to client.
 
