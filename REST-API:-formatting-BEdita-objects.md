@@ -80,4 +80,32 @@ The `ApiFormatter` uses these transformers merged to common object transformer `
 
 ## Remove unwanted fields
 
+Another useful task of `ApiFormatter` is to clean unwanted fields from data exposed to client. To do that it uses `ApiFormatterComponent::objectFieldsToRemove` array that can be customized through configuration or on the fly in controller.
+
+### Add fields to remove from configuration
+
+In `config/frontend.cfg.php` is possible to customize which fields exposed by default you want to remove from results.
+
+```php
+$config['api'] = array(
+    'baseUrl' => '/api/v1',
+    ...
+    'formatting' => array(
+        'fields' => array(
+            // fields that should be added to ApiFormattingComponent::objectFieldsToRemove
+            'remove' => array(
+                'description',
+                'title',
+                'Category' => array('name'),
+                'GeoTag' => array('title'),
+                'Tag'
+            )
+        )
+    )
+);
+```
+
+In this way you say to `ApiFormatter` that 'description',  'title', 'name' of 'Category', 'title' of 'GeoTag' and all 'Tag' array must be cleaned from final results.
+Every time `ApiFormatterComponent::formatObject()` or `ApiFormatterComponent::formatObjects()` is called the data are cleaned up using `ApiFormatterComponent::cleanObject()`.
+
 ## Keep fields that are removed by default
