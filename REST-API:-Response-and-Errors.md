@@ -8,7 +8,7 @@ Usually the response of API query has the structure
     "data": {},
     "method": "get",
     "params": [],
-    "url": "api/v1/objects/1"
+    "url": "http://example.com/api/v1/objects/1"
 }
 ```
 
@@ -18,7 +18,7 @@ where:
 * `data` is an object containing all data requested
 * `method` is the HTTP verb used in the request
 * `params` contains all query url params used in the request
-* `url` is the complete url requested (basepath + endpoint + other)
+* `url` is the complete url requested (full base url + basepath + endpoint + other)
 
 Other meta data can be placed inside response object, for example `paging` useful to paginate results:
 
@@ -59,7 +59,7 @@ Every time the API thrown an error the response will be similar to
         "message": "Method Not Allowed",
         "details": "Method Not Allowed",
         "moreInfo": null,
-        "url": "/api/v1/foobar"
+        "url": "http://example.com/api/v1/foobar"
     }
 }
 ```
