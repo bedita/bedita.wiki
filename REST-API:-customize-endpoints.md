@@ -19,7 +19,7 @@ protected function friends() {
 }
 ```
 
-The `setData()` method takes care of put `$friendsList` array inside response `data` key. Point the browser to your API base url you should see 'friends' in the endpoints list and if you go to `/api/base/url/friends` you should see
+The `setData()` method takes care of put `$friendsList` array inside response `data` key. Point the browser to your API base url you should see 'friends' in the endpoints list and if you request `GET /api/base/url/friends` you should see
 
 ```json
 {
