@@ -63,7 +63,7 @@ Again go to API base url to see 'documents' and 'galleries' added to endpoints l
 
 **Note that those special endpoints work only for GET requests.**
 
-## Customize /objects endpoint with your own filter types
+## Customize `/objects` endpoint with your own filter types
 
 `objects` endpoint can be customized with filters building endpoint structure as `/objects/:id/filter`. Filters on by default are visible in `ApiBaseController::allowedObjectsFilter` property
 
@@ -90,8 +90,45 @@ protected $allowedObjectsFilter = array(
     );
 ```
 
-and override it in `ApiController` filters can be inhibited or new ones can be added.
+filters can be inhibited or new ones can be added overriding that property in `ApiController`.
 
-In practice filter are divided by request type (GET, POST, ...) so it is possible doing request like `GET /objects/1/children`, `POST /objects/1/relations` but not `POST /objects/1/siblings` that is a filter active only for GET requests.
+In practice filter are divided by request type (GET, POST, ...) so it is possible doing request like `GET /objects/1/children`, `POST /objects/1/relations` but not `POST /objects/1/siblings` because of that filter is active only for GET requests.
 
-Every filter must have a corresponding controller method "request type + Objects + filter camelized" that will handle the request. Every other url parts will be passed to that method as arguments.
+Every filter must have a corresponding controller method named *"request type + Objects + filter camelized"* that will handle the request. First url part *:id* and every other url parts after filter will be passed to that method as arguments.
+
+For example, supposing to want to remove all 'delete' and 'post' filters and add a new 'foo_bar' filter for GET request, in `ApiController` we can override
+
+```php
+protected $allowedObjectsFilter = array(
+        'get' => array(
+            'relations',
+            'children',
+            'contents',
+            'sections',
+            'descendants',
+            'siblings',
+            'foo_bar'
+        ),
+    );
+```
+
+and add the method
+
+```php
+protected function getObjectsFooBar($objectId) {
+    // handle request here
+}
+```
+
+In this way the new filter is active and reachable from `GET /objects/:id/foo_bar`. Every other request type (POST, PUT, DELETE) to that will receive *405 Method Not Allowed*.
+
+If our 'foo_bar' filter have to support `GET /objects/:id/foo_bar/:foo_val` requests then `ApiController::getObjectsFooBar()` will receive `:foo_val` as second argument. A best practice should be to add to method a validation on the number of arguments supported to avoid to respond to request as `GET /objects/:id/foo_bar/:foo_val/bla/bla/bla`.
+
+```php
+protected function getObjectsFooBar($objectId, $fooVal = null) {
+    if (func_num_args() > 2) {
+        throw new BeditaBadRequestException();
+    }
+    // handle request here
+}
+```
