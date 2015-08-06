@@ -2,7 +2,7 @@
 
 Once you have [enabled a frontend to consume API](https://github.com/bedita/bedita/wiki/REST-API:-Setup-a-frontend-to-consume-API) you have a set of [default available endpoints](https://github.com/bedita/bedita/wiki/REST-API:-endpoints) visible pointing the browser to your API base url.
 
-Sometimes you would want to define other endpoints to serve your custom data at clients. You can do it simply override the `$endpoints` attribute of `ApiBaseController`.
+Sometimes you would want to define other endpoints to serve your custom data to clients. You can do it simply override the `$endpoints` attribute of `ApiBaseController`.
 
 Write in your `ApiController`
 
