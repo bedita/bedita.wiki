@@ -34,7 +34,7 @@ The `setData()` method takes care of put `$friendsList` array inside response `d
 }
 ```
 
-In this way all request type (GET, POST, PUT, DELETE) have to be handled by `friends()` method. Another possibility is to create one method for every request type allowed from the endpoint. It can be done creating methods named *"request type + endpoint camelized"*.
+In this way all request types (GET, POST, PUT, DELETE) have to be handled by `friends()` method. Another possibility is to create one method for every request type allowed from the endpoint. It can be done creating methods named *"request type + endpoint camelized"*.
 
 ```php
 protected function getFriends() {
