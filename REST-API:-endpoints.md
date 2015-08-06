@@ -125,21 +125,7 @@ Calling /auth in GET using the access_token return the updated 'expires_in' time
  
  **Request type: DELETE**
  
- Now if the refresh token is deleted it respond as HTTP 200 and the payload
- 
- ```json
- {
-    "api": "auth",
-    "data": {
-        "logout": true
-    },
-    "method": "delete",
-    "params": [ ],
-    "url": "api/auth"
- }
- ```
- 
- but it could be changed in a HTTP 204 without payload... to decide.
+ If the refresh token is deleted it respond as HTTP 204 No Content.
 
 
 # Objects
