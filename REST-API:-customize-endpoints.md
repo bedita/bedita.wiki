@@ -81,7 +81,7 @@ Again go to API base url to see 'documents' and 'galleries' added to endpoints l
 
 ## Customize `/objects` endpoint with your own filter types
 
-`objects` endpoint can be customized with filters building endpoint structure as `/objects/:id/filter`. Filters on by default are visible in `ApiBaseController::allowedObjectsFilter` property
+`objects` endpoint can be customized with filters building endpoint structured as `/objects/:id/filter`. Filters on by default are visible in `ApiBaseController::allowedObjectsFilter` property
 
 ```php
 protected $allowedObjectsFilter = array(
