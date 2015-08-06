@@ -34,6 +34,22 @@ The `setData()` method takes care of put `$friendsList` array inside response `d
 }
 ```
 
+In this way all request type (GET, POST, PUT, DELETE) have to be handled by `friends()` method. Another possibility is to create one method for every request type allowed from the endpoint. It can be done creating methods named *"request type + endpoint camelized"*.
+
+```php
+protected function getFriends() {
+}
+
+protected function postFriends() {
+}
+
+protected function putFriends() {
+}
+
+protected function deleteFriends() {
+}
+```
+
 ## Blacklist endpoints
 
 In some situations you will not want to expose some or all default endpoints, so in order to disable them it is possible to define a blacklist. 
