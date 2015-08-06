@@ -125,7 +125,7 @@ Calling /auth in GET using the access_token return the updated 'expires_in' time
  
  **Request type: DELETE**
  
- If the refresh token is deleted it respond as HTTP 204 No Content.
+ If the refresh token is deleted it responds as HTTP 204 No Content.
 
 
 # Objects
