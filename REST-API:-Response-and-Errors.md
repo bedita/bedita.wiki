@@ -20,6 +20,8 @@ where:
 * `params` contains all query url params used in the request
 * `url` is the complete url requested (full base url + basepath + endpoint + other)
 
+To set `data` for response is available the method `ApiBaseController::setData()` that accepts an array as first argument. A second argument permits to replace (default) or merge present data with that passed.
+
 Other meta data can be placed inside response object, for example `paging` useful to paginate results:
 
 ```json
@@ -46,6 +48,8 @@ where:
 * `page_count` is the number of items inside current page
 * `total` if the count of all items
 * `total_pages` is the total pages available
+
+When you need to serve empty response body to client you can use `ApiBaseController::emptyResponse()` that by default send a *204 No Content* status code. Pass another status code as first argument to send different status code.
 
 # Errors
 
