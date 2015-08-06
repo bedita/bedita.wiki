@@ -30,7 +30,7 @@ The `setData()` method takes care of put `$friendsList` array inside response `d
     ],
     "method": "get",
     "params": [],
-    "url": "friends"
+    "url": "http://example.com/api/v1/friends"
 }
 ```
 
