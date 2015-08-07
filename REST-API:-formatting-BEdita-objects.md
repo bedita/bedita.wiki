@@ -103,7 +103,9 @@ $config['api'] = array(
     ...
     'formatting' => array(
         'fields' => array(
-            // fields that should be added to ApiFormattingComponent::objectFieldsToRemove
+            // fields that should be added
+            // to ApiFormattingComponent::objectFieldsToRemove
+            // i.e. removed from formatted object
             'remove' => array(
                 'description',
                 'title',
@@ -156,7 +158,9 @@ $config['api'] = array(
     ...
     'formatting' => array(
         'fields' => array(
-            // fields that should be removed to ApiFormattingComponent::objectFieldsToRemove
+            // fields that should be removed
+            // to ApiFormattingComponent::objectFieldsToRemove
+            // i.e. kept in formatted object
             'keep' => array(
                 'fixed',
                 'ip_created',
