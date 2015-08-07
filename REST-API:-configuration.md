@@ -31,7 +31,7 @@ $config['api'] = array(
 Possible configuration params are:
 
 * `baseUrl` the base url of REST API. Every request done to `baseUrl` will be handled as an API REST request via routing rules
-* `JWT` define some options used in [Json Web Token](http://jwt.io) [authentication](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#authentication)
+* `JWT` define some options used in [Json Web Token](http://jwt.io) [authentication](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#authentication) as the 'expires in' time (in seconds) and the hashing algorithm to use
 * `allowedOrigins` define which origins are allowed. Leave empty to allow all origins
 * `formatting` permits to setup some fomatting rules as object fields to [remove](https://github.com/bedita/bedita/wiki/REST-API:-formatting-BEdita-objects#remove-unwanted-fields) or to [keep](https://github.com/bedita/bedita/wiki/REST-API:-formatting-BEdita-objects#keep-fields-that-are-removed-by-default)
 * `validation` setup some validation rules used generally in write operations. For example `writableObjects` define what object types are writable.
