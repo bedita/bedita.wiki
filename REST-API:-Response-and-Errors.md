@@ -62,7 +62,7 @@ Every time the API thrown an error the response will be similar to
         "code": null,
         "message": "Method Not Allowed",
         "details": "Method Not Allowed",
-        "moreInfo": null,
+        "more_info": null,
         "url": "http://example.com/api/v1/foobar"
     }
 }
@@ -74,6 +74,6 @@ where:
 * `code` is the API error code (not implemented)
 * `message` is the error message
 * `details` is the error detail
-* `moreInfo` is the url to error documentation (not implemented)
+* `more_info` is the url to error documentation (not implemented)
 * `url` is the url that has responded with the error
 
