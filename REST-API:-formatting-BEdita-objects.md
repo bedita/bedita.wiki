@@ -1,6 +1,6 @@
 To respond with consistent data the BEdita object types are transformed and formatted using the `ApiFormatter` Component that deals with cleaning objects from useless data and casting and trasforming some fields in correct format.
 
-If you have a look at `/objects/:id` response you'll see that fields as 'id' are **integer** other like 'latitude' and 'longitude' of geo tag are **float** and dates are formatted in **ISO-8601**. `ApiFormatter` Component with a little help from Models takes care of it.
+If you have a look at `/objects/:id` response you'll see that fields as 'id' are **integer** other like 'latitude' and 'longitude' of geo tag are **float** and **dates are formatted in ISO-8601**. `ApiFormatter` Component with a little help from Models takes care of it.
 
 When you load an object or list of objects you should always use the `ApiFromatter` Component to have data always formatted in the same way.
 
