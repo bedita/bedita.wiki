@@ -130,7 +130,7 @@ Calling /auth in GET using the access_token return the updated 'expires_in' time
 
 # Objects
 
-## endpoint: GET /objects
+## endpoint: /objects
 
 It used to get a BEdita object or a set of objects.
 
@@ -362,7 +362,9 @@ It returns the relation *:relation_name* detail from main object *:name* and rel
 }
 ```
 
-## endpoint: POST /objects
+## Create/update an object
+
+**Request type: POST**
 
 Before save objects the frontend app that serve API has to be configured to know what objects can be written
 
@@ -437,4 +439,6 @@ You can use POST also to update an existent object. In that case the object `id`
 
 
 
-## endpoint: DELETE /objects
+## Delete an object
+
+**Request type: DELETE**
