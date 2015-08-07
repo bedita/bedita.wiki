@@ -377,7 +377,7 @@ $config['api'] = array(
 );
 ```
 
-Saving new objects (user has to be authenticated) **data** from client must contain:
+Saving new objects user has to be [authenticated](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#authentication) and **data** from client must contain:
 * `object_type`
 * at least a parent (`parents` key) accessible (with right permission for user authorized) on publication tree or at least a relation (`relations` key) with another object reachable (where *reachable* means an accessible object on tree or related to an accessible object on tree).
 
