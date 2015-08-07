@@ -433,7 +433,7 @@ Example of valid data from client:
 }
 ```
 
-dates must be in ISO 8601 format. In case of success a *201 Created* HTTP status code is returned with the detail of object created in the response body.
+dates must be in ISO 8601 format. In case of success a **201 Created** HTTP status code is returned with the detail of object created in the response body.
 
 You can use POST also to update an existent object. In that case the object `id` has to be passed in "data" object from client and `object_type` can be omitted.
 
