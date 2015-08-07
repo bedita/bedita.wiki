@@ -130,7 +130,7 @@ Calling /auth in GET using the access_token return the updated 'expires_in' time
 
 # Objects
 
-## endpoint: /objects
+## endpoint: GET /objects
 
 It used to get a BEdita object or a set of objects.
 
@@ -361,3 +361,80 @@ It returns the relation *:relation_name* detail from main object *:name* and rel
   "url": "https://example.com/objects/1/relations/attach/2"
 }
 ```
+
+## endpoint: POST /objects
+
+Before save objects the frontend app that serve API has to be configured to know what objects can be written
+
+```php
+$config['api'] = array(
+   ....
+    'validation' => array(
+        'writableObjects' => array('document', 'event')
+    )
+);
+```
+
+Saving new objects (user has to be authenticated) **data** from client must contain:
+* `object_type`
+* at least a parent (`parents` key) accessible (with right permission for user authorized) on publication tree or at least a relation (`relations` key) with another object reachable (where *reachable* means an accessible object on tree or related to an accessible object on tree).
+
+Example of valid data from client:
+
+```json
+{
+    "data": {
+        "title": "My title",
+        "object_type": "event",
+        "description": "bla bla bla",
+        "parents": [1, 34, 65],
+        "relations": {
+            "attach": [
+                {
+                    "related_id": 12,
+                    "params": {
+                        "label": "foobar"
+                    }
+                },
+                {
+                    "related_id": 23
+                }
+            ],
+            "seealso": [
+                {
+                    "related_id": 167
+                }   
+            ]
+        },
+        "categories": ["name-category-one", "name-category-two"],
+        "tags": ["name-tag_one", "name-tag-two"],
+        "geo_tags": [
+            {
+                "title": "geo tag title",
+                "address": "via ....",
+                "latitude": 43.012,
+                "longitude": 10.45
+            }
+        ],
+        "date_items": [
+            {
+                "start_date": "2015-07-08T15:00:35+0200",
+                "end_date": "2015-07-08T15:00:35+0200",
+                "days": [0,3,4]
+            },
+            {
+                "start_date": "2015-09-01T15:00:35+0200",
+                "end_date": "2015-09-30T15:00:35+0200"
+            }
+        ]
+    }
+}
+```
+
+dates must be in ISO 8601 format.
+
+You can use POST also to update an existent object. In that case the object `id` has to be passed in "data" object from client and `object_type` can be omitted.
+
+
+
+## endpoint: DELETE /objects
