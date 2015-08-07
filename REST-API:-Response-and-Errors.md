@@ -49,7 +49,7 @@ where:
 * `total` if the count of all items
 * `total_pages` is the total pages available
 
-When you need to serve empty response body to client you can use `ApiBaseController::emptyResponse()` that by default send a *204 No Content* status code. Pass another status code as first argument to send different status code.
+If you need **to serve empty response body** to client you can use `ApiBaseController::emptyResponse()` that by default send a *204 No Content* status code. Pass another status code as first argument to send different status code.
 
 # Errors
 
@@ -76,4 +76,3 @@ where:
 * `details` is the error detail
 * `more_info` is the url to error documentation (not implemented)
 * `url` is the url that has responded with the error
-
