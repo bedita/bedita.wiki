@@ -16,6 +16,17 @@ $result = $this->ApiFormatter->formatObjects($objects['children']);
 // in $result['objects'] you have the formatted objects
 ```
 
+`ApiFormatter::formatObject()` and `ApiFormatter::formatObjects()` accept as second argument an array of options with which it is possible add to the formatted object the count of relations and children.
+
+```php
+$result = $this->ApiFormatter->formatObject($object, array(
+    'countRelations' => true,
+    'countChildren' => true
+));
+```
+
+By default no count is done.
+
 ## Help ApiFormatter to cast object fields in the right way
 
 When formatting BEdita object `ApiFormatter` asks help to related object type Model to know which fields have to be cast in the right type. Basically every object type returns an array of fields that are defined in database as 'integer', 'float', 'date', 'datetime', 'boolean'. This array is returned from `BEAppObjectModel::apiTransformer()` method and it is something similar to
