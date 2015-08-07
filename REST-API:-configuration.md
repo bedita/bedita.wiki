@@ -1,0 +1,37 @@
+To configure REST API you need to edit the frontend configuration file `app/config/frontend.ini.php`, for example
+
+```php
+$config['api'] = array(
+    'baseUrl' => '/api/v1',
+    'JWT' => array(
+        'expiresIn' => 600,
+        'alg' => 'HS256'
+    ),
+    'allowedOrigins' => array(),
+    'formatting' => array(
+        'fields' => array(
+            // fields that should be removed from results
+            'remove' => array(
+                'title',
+                'Category' => array('name')
+            ),
+            // fields (removed by default) that should be kept
+            'keep' => array(
+                'ip_created',
+                'Category' => array('object_type_id', 'priority')
+            )
+        )
+    ),
+    'validation' => array(
+        'writableObjects' => array('document', 'event')
+    )
+);
+```
+
+Possible configuration params are:
+
+* `baseUrl` the base url of REST API. Every request done to `baseUrl` will be handled as an API REST request via routing rules
+* `JWT` define some options used in [Json Web Token](http://jwt.io) [authentication](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#authentication)
+* `allowedOrigins` define which origins are allowed. Leave empty to allow all origins
+* `formatting` permits to setup some fomatting rules as object fields to [remove](https://github.com/bedita/bedita/wiki/REST-API:-formatting-BEdita-objects#remove-unwanted-fields) or to [keep](https://github.com/bedita/bedita/wiki/REST-API:-formatting-BEdita-objects#keep-fields-that-are-removed-by-default)
+* `validation` setup some validation rules used generally in write operations. For example `writableObjects` define what object types are writable.
