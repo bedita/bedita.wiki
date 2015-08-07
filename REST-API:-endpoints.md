@@ -54,7 +54,7 @@ If user is validated the response will contain the JWT, the time to expire (in s
         },
     "method": "post",
     "params": [ ],
-    "url": "api/auth"
+    "url": "https://example.com/api/auth"
 }
 ```
 
@@ -94,7 +94,7 @@ If refresh token is valid it returns the new access token
         },
     "method": "post",
     "params": [ ],
-    "url": "api/auth"
+    "url": "https://example.com/api/auth"
 }
 ```
 
@@ -115,7 +115,7 @@ Calling /auth in GET using the access_token return the updated 'expires_in' time
     },
     "method": "get",
     "params": [ ],
-    "url": "api/auth"
+    "url": "https://example.com/api/auth"
  }
  ```
  
@@ -234,7 +234,7 @@ Every object can have relations with other objects. The count of objects related
     },
     "method": "get",
     "params": [],
-    "url": "api/objects/218932"
+    "url": "https://example.com/api/objects/218932"
 }
 ```
 
@@ -292,7 +292,7 @@ The response will usually be an array of objects as:
         "total_pages": 10
     },
     "params": [],
-    "url": "api/objects/1/children"
+    "url": "https://example.com/api/objects/1/children"
 }
 ```
 
@@ -335,10 +335,29 @@ It returns a summary of relations information about *:name* object. It show ever
     },
     "method": "get",
     "params": [],
-    "url": "objects/1/relations"
+    "url": "https://example.com/objects/1/relations"
 }
 ```
 
 #### Get the related objects detail /objects/:name/relations/:relation_name
 
 It returns the paginated list of objects related by *:relation_name* to *:name* object.
+
+### Get the relation detail /objects/:name/relations/:relation_name/:related_id
+
+It returns the relation *:relation_name* detail from main object *:name* and related object *related_id*
+
+```json
+{
+  "api": "objects",
+  "data": {
+    "priority": 3,
+    "params": {
+      "label": "here the label"
+    }
+  },
+  "method": "get",
+  "params": [],
+  "url": "https://example.com/objects/1/relations/attach/2"
+}
+```
