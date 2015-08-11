@@ -438,7 +438,43 @@ dates must be in ISO 8601 format. In case of **success** a **201 Created** HTTP 
 
 You can use POST also to **update an existent object**. In that case the object `id` has to be passed in "data" object from client and `object_type` can be omitted.
 
+## Add/edit relations
 
+**Request type: POST**
+
+In order to add or edit relations you can use the endpoint `/objects` as `/objects/:name/relations/:relation_name`.
+Relations data you can edit are `params` and `priority`.
+
+For example to add/edit attach relations at object with id 3 you can do a request:
+
+``` POST /objects/3/relations/attach```
+
+sending data as:
+
+```json
+{
+    "data": [
+        {
+            "related_id": 15,
+            "params": {
+                "label": "my label"
+            }
+        },
+        {
+            "related_id": 28
+        }
+    ]
+}
+```
+
+If  an "attach" relation between main object and related object not exists then it is created else it is updated. If at least a relation is created a **201 Created** HTTP status code is sent and an HTTP header **Location** is set with url of [list of related objects](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-relations-count-objectsnamerelations).
+
+Saving new relations you can pass the `priority` you want to set or if no `priority` is passed it is automatically calculated starting from the max `priority` in the current relation.
+
+
+**Note**
+* `params` fields depend from relation type.
+* `priority`is the position of the relation. Relation with lower priority are shown before.
 
 ## Delete an object
 
