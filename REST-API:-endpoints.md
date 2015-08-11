@@ -366,6 +366,8 @@ It returns the relation *:relation_name* detail from main object *:name* and rel
 
 **Request type: POST**
 
+**Conditions:** User has to be [authenticated](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#authentication) and has to have the permission to access to the object.
+
 Before save objects the frontend app that serve API has to be configured to know what objects can be written
 
 ```php
@@ -442,7 +444,9 @@ You can use POST also to **update an existent object**. In that case the object 
 
 **Request type: POST**
 
-In order to add or edit relations you can use the endpoint `/objects` as `/objects/:name/relations/:relation_name`.
+**Conditions:** User has to be [authenticated](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#authentication) and has to have the permission to access to the object.
+
+In order to add or edit relations you can use the endpoint `/objects` as `/objects/:name/relations/:relation_name` where *:name* can be the object id or nickname. and *:relation_name* the relation name.
 Relations data must be an array of relation data or an object with relation data if you need to save only one relation (note that it is the same that send an array with only one relation).
 
 * `related_id` is the related object id and is mandatory
@@ -494,7 +498,9 @@ Saving new relations you can pass the `priority` you want to set. If no `priorit
 
 **Request type: POST**
 
-In order to add or edit children to a area/section object type you can use the endpoint `/objects` as `/objects/:name/children`.
+**Conditions:** User has to be [authenticated](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#authentication) and has to have the permission to access to the object.
+
+In order to add or edit children to a area/section object type you can use the endpoint `/objects` as `/objects/:name/children` where *:name* can be the object id or nickname.
 Children data must be an array of child data or an object with child data if you need to save only one child (note that it is the same that send an array with only one child).
 
 * `child_id` is the child object id and is mandatory
@@ -543,3 +549,29 @@ Saving new children you can pass the `priority` you want to set i.e. the positio
 ## Delete an object
 
 **Request type: DELETE**
+
+**Conditions:** User has to be [authenticated](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#authentication) and has to have the permission to access to the object.
+
+To delete an object has to be used the endpoint `/objects/:name` where *:name* can be the object id or nickname.
+
+If the object is deleted successfully a *204 No Content* HTTP status code is sent. Further requests to delete the same object will return a *404 Not Found* HTTP status code.
+
+## Delete a relation between objects
+
+**Request type: DELETE**
+
+**Conditions:** User has to be [authenticated](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#authentication) and has to have the permission to access to the object.
+
+In order to delete an existent relation between two objects you can use the endpoint `/objects/:name/relations/:rel_name/:related_id` where *:name* is the object id or nickname, *:rel_name* is the relation name between objects and *:related_id* is the object id related to object *:name*.
+
+If the relation is succesfully deleted *204 No Content* HTTP status code is sent. Further requests to delete the same relation will return a *404 Not Found* HTTP status code.
+
+## Remove an object from a parent
+
+**Request type: DELETE**
+
+**Conditions:** User has to be [authenticated](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#authentication) and has to have the permission to access to the object.
+
+To remove an existent child of an object the endpoint `/objects/:name/children/:child_id` can be used, where *:name* is the object id or nickname of parent and *:child_id* is id of the child object.
+
+If *:child_id* is succesfully removed from *:name* children a **204 No Content** HTTP status code is sent. Further requests to remove the same child will return a **404 Not Found** HTTP status code.
