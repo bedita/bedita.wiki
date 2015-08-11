@@ -443,13 +443,17 @@ You can use POST also to **update an existent object**. In that case the object 
 **Request type: POST**
 
 In order to add or edit relations you can use the endpoint `/objects` as `/objects/:name/relations/:relation_name`.
-Relations data you can edit are `params` and `priority`.
+Relations data must be an array of relation data or an object with relation data if you need to save only one relation (note that it is the same taht send an array with only one relation).
+
+* `related_id` is the related object id and is mandatory
+* `params` fields depend from relation type (optional)
+* `priority`is the position of the relation. Relation with lower priority are shown before (optional)
 
 For example to add/edit attach relations at object with id 3 you can do a request:
 
 ``` POST /objects/3/relations/attach```
 
-sending data as:
+valid data can be:
 
 ```json
 {
@@ -467,14 +471,23 @@ sending data as:
 }
 ```
 
-If  an "attach" relation between main object and related object not exists then it is created else it is updated. If at least a relation is created a **201 Created** HTTP status code is sent and an HTTP header **Location** is set with url of [list of related objects](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-relations-count-objectsnamerelations).
+to create/update a bunch of relations, or
 
-Saving new relations you can pass the `priority` you want to set or if no `priority` is passed it is automatically calculated starting from the max `priority` in the current relation.
+```json
+{
+    "data": {
+        "related_id": 34,
+        "priority": 3
+    }
+}
+```
 
+to create/update only one relation.
 
-**Note**
-* `params` fields depend from relation type.
-* `priority`is the position of the relation. Relation with lower priority are shown before.
+If  a "relation_name" relation between main object and related object not exists then it is created else it is updated. If at least a relation is created a **201 Created** HTTP status code is sent and an HTTP header **Location** is set with url of [list of related objects](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-relations-count-objectsnamerelations).
+
+Saving new relations you can pass the `priority` you want to set. If no `priority` is passed it is automatically calculated starting from the max `priority` in the current relation.
+
 
 ## Delete an object
 
