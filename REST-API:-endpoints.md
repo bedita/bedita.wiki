@@ -13,8 +13,8 @@ A frontend app enabled to consume REST API exposes a set of default endpoints:
  * [Get an object](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-an-object-objectsname)
  * [Get a list of related objects](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-a-list-of-related-objects-objectsnamefilter_type)
     * [Get a list of children](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-a-list-of-children-objectsnamechildren)
-    * [Get a list of sections](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-a-list-of-children-objectsnamesections)
-    * [Get a list of contents](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-a-list-of-contents-objectsnamecontents)
+    * [Get a list of children of type sections](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-a-list-of-children-objectsnamesections)
+    * [Get a list of children of type contents](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-a-list-of-contents-objectsnamecontents)
     * [Get a list of descendants ](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-a-list-of-descendants-objectsnamedescendants)
     * [Get a list of siblings](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-a-list-of-siblings-objectsnamesiblings)
     * [Get relations count](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-relations-count-objectsnamerelations)
@@ -320,11 +320,11 @@ The response will usually be an array of objects as:
 
 It returns the paginated children of object *:name*.
 
-#### Get a list of children /objects/:name/sections
+#### Get a list of children of type section /objects/:name/sections
 
 It returns the paginated children of object *:name*. The children are just sections ('section BEdita object type)
 
-#### Get a list of contents /objects/:name/contents
+#### Get a list of type contents /objects/:name/contents
 
 It returns the paginated children of object *:name*. The children are other than sections.
 
@@ -586,12 +586,12 @@ In order to delete an existent relation between two objects you can use the endp
 
 If the relation is succesfully deleted *204 No Content* HTTP status code is sent. Further requests to delete the same relation will return a *404 Not Found* HTTP status code.
 
-## Remove an object from a parent
+## Remove child from a parent
 
 **Request type: DELETE**
 
 **Conditions:** User has to be [authenticated](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#authentication) and has to have the permission to access to the object.
 
-To remove an existent child of an object the endpoint `/objects/:name/children/:child_id` can be used, where *:name* is the object id or nickname of parent and *:child_id* is id of the child object.
+To remove an existent child of an object the endpoint `/objects/:name/children/:child_id` can be used, where *:name* is the object id or nickname of parent and *:child_id* is id of the child object. Note that the child will be only removed from parent's tree but it continue to exist. 
 
 If *:child_id* is succesfully removed from *:name* children a **204 No Content** HTTP status code is sent. Further requests to remove the same child will return a **404 Not Found** HTTP status code.
