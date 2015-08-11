@@ -10,6 +10,22 @@ A frontend app enabled to consume REST API exposes a set of default endpoints:
  * [Get the updated time to access token expiration](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-the-updated-time-to-access-token-expiration)
  * [Revoking a refresh token](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#revoking-a-refresh-token-authrefresh_token)
 * [/objects](#objects)
+ * [Get an object](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-an-object-objectsname)
+ * [Get a list of related objects](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-a-list-of-related-objects-objectsnamefilter_type)
+    * [Get a list of children](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-a-list-of-children-objectsnamechildren)
+    * [Get a list of sections](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-a-list-of-children-objectsnamesections)
+    * [Get a list of contents](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-a-list-of-contents-objectsnamecontents)
+    * [Get a list of descendants ](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-a-list-of-descendants-objectsnamedescendants)
+    * [Get a list of siblings](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-a-list-of-siblings-objectsnamesiblings)
+    * [Get relations count](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-relations-count-objectsnamerelations)
+    * [Get the related objects detail ](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-the-related-objects-detail-objectsnamerelationsrelation_name)
+ * [Get the relation detail ](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-the-relation-detail-objectsnamerelationsrelation_namerelated_id)
+ * [Create/update an object](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#createupdate-an-object)
+ * [Add/edit relations](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#addedit-relations)
+ * [Add/edit children](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#addedit-children)
+ * [Delete an objec](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#delete-an-object)
+ * [Delete a relation between objects](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#delete-a-relation-between-objects)
+ * [Remove an object from a parent](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#remove-an-object-from-a-parent)
 * /me
 * /poster
 
