@@ -443,13 +443,13 @@ You can use POST also to **update an existent object**. In that case the object 
 **Request type: POST**
 
 In order to add or edit relations you can use the endpoint `/objects` as `/objects/:name/relations/:relation_name`.
-Relations data must be an array of relation data or an object with relation data if you need to save only one relation (note that it is the same taht send an array with only one relation).
+Relations data must be an array of relation data or an object with relation data if you need to save only one relation (note that it is the same that send an array with only one relation).
 
 * `related_id` is the related object id and is mandatory
 * `params` fields depend from relation type (optional)
 * `priority`is the position of the relation. Relation with lower priority are shown before (optional)
 
-For example to add/edit attach relations at object with id 3 you can do a request:
+For example to add/edit attach relations to object with id 3 you can do a request:
 
 ``` POST /objects/3/relations/attach```
 
@@ -486,7 +486,58 @@ to create/update only one relation.
 
 If  a "relation_name" relation between main object and related object not exists then it is created else it is updated. If at least a relation is created a **201 Created** HTTP status code is sent and an HTTP header **Location** is set with url of [list of related objects](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-relations-count-objectsnamerelations).
 
+The response body will be an array of relation data just saved.
+
 Saving new relations you can pass the `priority` you want to set. If no `priority` is passed it is automatically calculated starting from the max `priority` in the current relation.
+
+## Add/edit children
+
+**Request type: POST**
+
+In order to add or edit children to a area/section object type you can use the endpoint `/objects` as `/objects/:name/children`.
+Children data must be an array of child data or an object with child data if you need to save only one child (note that it is the same that send an array with only one child).
+
+* `child_id` is the child object id and is mandatory
+* `priority`is the position of the child on the tree
+
+For example to add/edit children to object with id 3 you can do a request:
+
+``` POST /objects/3/children```
+
+valid data can be:
+
+```json
+{
+    "data": [
+        {
+            "child_id": 15,
+            "priority": 3
+        },
+        {
+            "child_id": 28
+        }
+    ]
+}
+```
+
+to create/update a bunch of children, or
+
+```json
+{
+    "data": {
+        "child_id": 34,
+        "priority": 3
+    }
+}
+```
+
+to create/update only one child.
+
+If  a "child_id" is a new children for parent object then it is created on tree else it is updated. If at least a new child is created a **201 Created** HTTP status code is sent and an HTTP header **Location** is set with url of [list of children objects](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-a-list-of-children-objectsnamechildren).
+
+The response body will be an array of children data just saved.
+
+Saving new children you can pass the `priority` you want to set i.e. the position on the tree. If no `priority` is passed every new children is appended to parent on tree structure.
 
 
 ## Delete an object
