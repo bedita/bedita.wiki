@@ -13,7 +13,7 @@ A frontend app enabled to consume REST API exposes a set of default endpoints:
  * [Get an object](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-an-object-objectsname)
  * [Get a list of related objects](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-a-list-of-related-objects-objectsnamefilter_type)
     * [Get a list of children](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-a-list-of-children-objectsnamechildren)
-    * [Get a list of children of type sections](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-a-list-of-children-objectsnamesections)
+    * [Get a list of children of type sections](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-a-list-of-children-of-type-section-objectsnamesections)
     * [Get a list of children of type contents](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-a-list-of-contents-objectsnamecontents)
     * [Get a list of descendants ](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-a-list-of-descendants-objectsnamedescendants)
     * [Get a list of siblings](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-a-list-of-siblings-objectsnamesiblings)
@@ -324,7 +324,7 @@ It returns the paginated children of object *:name*.
 
 It returns the paginated children of object *:name*. The children are just sections ('section BEdita object type)
 
-#### Get a list of type contents /objects/:name/contents
+#### Get a list of children of type contents /objects/:name/contents
 
 It returns the paginated children of object *:name*. The children are other than sections.
 
