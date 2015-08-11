@@ -5,6 +5,10 @@
 A frontend app enabled to consume REST API exposes a set of default endpoints:
 
 * [/auth](#authentication)
+ * [Obtain an access token](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#obtain-an-access-token)
+ * [Renew the access token](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#renew-the-access-token)
+ * [Get the updated time to access token expiration](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-the-updated-time-to-access-token-expiration)
+ * [Revoking a refresh token](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#revoking-a-refresh-token-authrefresh_token)
 * [/objects](#objects)
 * /me
 * /poster
