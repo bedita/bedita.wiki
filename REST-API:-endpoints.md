@@ -378,8 +378,8 @@ $config['api'] = array(
 );
 ```
 
-Saving new objects user has to be [authenticated](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#authentication) and **data** from client must contain:
-* `object_type`
+**Saving new objects** user has to be [authenticated](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#authentication) and **data** from client must contain:
+* `object_type` i.e. the object type you want to create
 * at least a parent (`parents` key) accessible (with right permission for user authorized) on publication tree or at least a relation (`relations` key) with another object reachable (where *reachable* means an accessible object on tree or related to an accessible object on tree).
 
 Example of valid data from client:
@@ -434,9 +434,9 @@ Example of valid data from client:
 }
 ```
 
-dates must be in ISO 8601 format. In case of success a **201 Created** HTTP status code is returned with the detail of object created in the response body.
+dates must be in ISO 8601 format. In case of **success** a **201 Created** HTTP status code is returned with the detail of object created in the response body.
 
-You can use POST also to update an existent object. In that case the object `id` has to be passed in "data" object from client and `object_type` can be omitted.
+You can use POST also to **update an existent object**. In that case the object `id` has to be passed in "data" object from client and `object_type` can be omitted.
 
 
 
