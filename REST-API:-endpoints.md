@@ -372,6 +372,7 @@ Before save objects the frontend app that serve API has to be configured to know
 $config['api'] = array(
    ....
     'validation' => array(
+        // to save 'document' and 'event' object types 
         'writableObjects' => array('document', 'event')
     )
 );
