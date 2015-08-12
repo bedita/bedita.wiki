@@ -20,7 +20,7 @@ A frontend app enabled to consume REST API exposes a set of default endpoints:
     * [Get relations count](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-relations-count-objectsnamerelations) `GET /objects/:name/relations`
     * [Get the related objects detail ](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-the-related-objects-detail-objectsnamerelationsrelation_name) `GET /objects/:name/relations/:rel_name`
  * [Get the relation detail ](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-the-relation-detail-objectsnamerelationsrelation_namerelated_id) `GET /objects/:name/relations/:rel_name/:related_id`
- * [Get the child position](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-the-child-position-objectsnamechildrenchild_id)  `/objects/:name/children/:child_id`
+ * [Get the child position](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-the-child-position-objectsnamechildrenchild_id)  `GET /objects/:name/children/:child_id`
  * [Create/update an object](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#createupdate-an-object) `POST /objects`
  * [Add/edit relations](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#addedit-relations) `POST /objects/:name/relations/:rel_name`
  * [Add/edit children](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#addedit-children) `POST /objects/:name/children`
