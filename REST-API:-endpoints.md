@@ -159,7 +159,7 @@ It used to get a BEdita object or a set of objects.
 
 where *:name* **can be the object id or the object unique name (nickname)**. Note that the response data fields can change depending of BEdita object type exposed so you could see more or less fields respect to example below.
 
-Every object can have relations with other objects. The count of objects related is in `data.object.relations.<relation_name>` where there are `count` (the number of related object) and `url` fields. The `url` is the complete API request url to get the object related, for example https://example.com/api/v1/objects/1/relations/attach
+Every object can have relations with other objects. The count of objects related is in `data.object.relations.<relation_name>` where there are `count` (the number of related object) and `url` fields. The `url` is the complete API request url to get the object related, for example https://example.com/api/objects/1/relations/attach
 
 **Request type: GET**
 
@@ -197,11 +197,11 @@ Every object can have relations with other objects. The count of objects related
             "relations": {
                 "attach": {
                     "count": 8,
-                    "url": "https://example.com/api/v1/objects/1/relation/attach"
+                    "url": "https://example.com/api/objects/1/relation/attach"
                 },
                 "seealso": {
                     "count": 2,
-                    "url": "https://example.com/api/v1/objects/1/relation/seealso"
+                    "url": "https://example.com/api/objects/1/relation/seealso"
                 }
             },
             "object_type": "Document",
@@ -264,14 +264,14 @@ If *:name* corresponds to a **section** or a **publication** then the response w
 ```json
 "children": {
     "count": 14,
-    "url": "https://example.com/api/v1/objects/1/children",
+    "url": "https://example.com/api/objects/1/children",
     "contents": {
         "count": 12,
-        "url": "https://example.com/api/v1/objects/1/contents"
+        "url": "https://example.com/api/objects/1/contents"
     },
     "sections": {
         "count": 2,
-        "url": "https://example.com/api/v1/objects/1/sections"
+        "url": "https://example.com/api/objects/1/sections"
     }
 }
 ```
@@ -347,16 +347,16 @@ It returns a summary of relations information about *:name* object. It show ever
     "data": {
         "attach": {
             "count": 1,
-            "url": "https://example.com/objects/1/relations/attach"
+            "url": "https://example.com/api/objects/1/relations/attach"
         },
         "seealso": {
             "count": 2,
-            "url": "https://example.com/objects/1/relations/seealso"
+            "url": "https://example.com/api/objects/1/relations/seealso"
         }
     },
     "method": "get",
     "params": [],
-    "url": "https://example.com/objects/1/relations"
+    "url": "https://example.com/api/objects/1/relations"
 }
 ```
 
@@ -381,7 +381,7 @@ It returns the relation *:relation_name* detail from main object *:name* and rel
   },
   "method": "get",
   "params": [],
-  "url": "https://example.com/objects/1/relations/attach/2"
+  "url": "https://example.com/api/objects/1/relations/attach/2"
 }
 ```
 
@@ -399,7 +399,7 @@ It returns the position (`priority` key) of *:child_id* relative to all children
   },
   "method": "get",
   "params": [],
-  "url": "https://example.com/objects/1/children/2"
+  "url": "https://example.com/api/objects/1/children/2"
 }
 ```
 
