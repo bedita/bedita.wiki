@@ -399,7 +399,7 @@ It returns the position (`priority` key) of *:child_id* relative to all children
   },
   "method": "get",
   "params": [],
-  "url": "https://example.com/objects/1/relations/attach/2"
+  "url": "https://example.com/objects/1/children/2"
 }
 ```
 
