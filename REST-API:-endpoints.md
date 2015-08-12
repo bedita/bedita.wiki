@@ -25,7 +25,7 @@ A frontend app enabled to consume REST API exposes a set of default endpoints:
  * [Add/edit children](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#addedit-children) `POST /objects/:name/children`
  * [Delete an object](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#delete-an-object) `DELETE /objects/:name`
  * [Delete a relation between objects](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#delete-a-relation-between-objects) `DELETE /objects/:name/relations/:rel_name/:related_id`
- * [Remove an object from a parent](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#remove-an-object-from-a-parent) `DELETE /objects/:name/children/:child_id`
+ * [Remove child from a parent](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#remove-child-from-a-parent) `DELETE /objects/:name/children/:child_id`
 * /me
 * /poster
 
