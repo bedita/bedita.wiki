@@ -361,6 +361,8 @@ It returns a summary of relations information about *:name* object. It show ever
 
 #### Get the related objects detail /objects/:name/relations/:relation_name
 
+**Request type: GET**
+
 It returns the paginated list of objects related by *:relation_name* to *:name* object.
 
 ### Get the relation detail /objects/:name/relations/:relation_name/:related_id
@@ -375,6 +377,24 @@ It returns the relation *:relation_name* detail from main object *:name* and rel
     "params": {
       "label": "here the label"
     }
+  },
+  "method": "get",
+  "params": [],
+  "url": "https://example.com/objects/1/relations/attach/2"
+}
+```
+
+### Get the child position /objects/:name/children/:child_id
+
+**Request type: GET**
+
+It returns the position (`priority` key) of *:child_id* relative to all children of parent object *:name* 
+
+```json
+{
+  "api": "objects",
+  "data": {
+    "priority": 3
   },
   "method": "get",
   "params": [],
