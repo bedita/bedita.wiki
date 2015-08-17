@@ -535,6 +535,37 @@ The response body will be an array of relation data just saved.
 
 Saving new relations you can pass the `priority` you want to set. If no `priority` is passed it is automatically calculated starting from the max `priority` in the current relation.
 
+## Edit (replace) relation data between objects
+
+**Request type: PUT**
+
+**Conditions:** User has to be [authenticated](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#authentication) and has to have the permission to access to the object.
+
+In order to edit the relation data between two objects you can use the endpoint `/objects` as `/objects/:name/relations/:relation_name/:related_id` where *:name* can be the object id or nickname, *:relation_name* the relation name and *:related_id* the related object id.
+Relations data must be an object with data
+
+* `params` fields depend from relation type
+* `priority`is the position of the relation. Relation with lower priority are shown before
+
+At least `params` or `priority` must be defined. If one of these is not passed it will be set to `null`.
+
+So to edit attach relation between object 1 and 2 the request will be
+
+`PUT /objects/1/relations/attach/2`
+
+```json
+{
+    "data": {
+        "priority": 3,
+        "params": {
+            "label": "new label"
+        }
+    }
+}
+```
+
+In case of success the server will respond with a **200 HTTP status code** and the response body will be the same of [Get the relation detail](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-the-relation-detail-objectsnamerelationsrelation_namerelated_id)
+
 ## Add/edit children
 
 **Request type: POST**
