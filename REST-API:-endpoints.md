@@ -540,7 +540,7 @@ Saving new relations you can pass the `priority` you want to set. If no `priorit
 
 **Request type: PUT**
 
-**Conditions:** User has to be [authenticated](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#authentication) and has to have the permission to access to the object.
+**Conditions:** User has to be [authenticated](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#authentication) and has to have the permission to access to the objects.
 
 In order to edit the relation data between two objects you can use the endpoint `/objects` as `/objects/:name/relations/:relation_name/:related_id` where *:name* can be the object id or nickname, *:relation_name* the relation name and *:related_id* the related object id.
 Relations data must be an object with data
