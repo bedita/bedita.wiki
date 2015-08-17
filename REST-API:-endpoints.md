@@ -618,6 +618,26 @@ The response body will be an array of children data just saved.
 
 Saving new children you can pass the `priority` you want to set i.e. the position on the tree. If no `priority` is passed every new children is appended to parent on tree structure.
 
+## Edit children position
+
+**Request type: PUT**
+
+**Conditions:** User has to be [authenticated](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#authentication) and has to have the permission to access to the objects.
+
+In order to edit children position you can use the endpoint `/objects` as `/objects/:name/children/:child_id` where *:name* can be the object id or nickname and *:child_id* is the children object id.
+Data passed must contain `priority` field that is the position of child you want to update.
+
+For example to edit the position of child with id 2 of parent with id 1:
+
+```PUT /objects/1/children/2```
+
+```json
+{
+    "data": {
+        "priority": 5
+    }
+}
+```
 
 ## Delete an object
 
