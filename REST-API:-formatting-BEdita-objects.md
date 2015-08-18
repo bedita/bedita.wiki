@@ -1,3 +1,14 @@
+* [Introducing the `ApiFormatter` Component]()
+* [Help ApiFormatter to cast object fields in the right way](https://github.com/bedita/bedita/wiki/REST-API:-formatting-BEdita-objects#help-apiformatter-to-cast-object-fields-in-the-right-way)
+* [Remove unwanted fields](https://github.com/bedita/bedita/wiki/REST-API:-formatting-BEdita-objects#remove-unwanted-fields)
+  * [Add fields to remove from configuration](https://github.com/bedita/bedita/wiki/REST-API:-formatting-BEdita-objects#add-fields-to-remove-from-configuration)
+  * [Add fields to remove on the fly](https://github.com/bedita/bedita/wiki/REST-API:-formatting-BEdita-objects#add-fields-to-remove-on-the-fly)
+* [Keep fields that are removed by default](https://github.com/bedita/bedita/wiki/REST-API:-formatting-BEdita-objects#keep-fields-that-are-removed-by-default)
+  * [Add fields to keep from configuration](https://github.com/bedita/bedita/wiki/REST-API:-formatting-BEdita-objects#add-fields-to-keep-from-configuration)
+  * [Add fields to keep on the fly](https://github.com/bedita/bedita/wiki/REST-API:-formatting-BEdita-objects#add-fields-to-keep-on-the-fly)
+
+## Introducing the `ApiFormatter` Component
+
 To respond with consistent data the BEdita object types are transformed and formatted using the `ApiFormatter` Component that deals with cleaning objects from useless data and casting and trasforming some fields in correct format.
 
 If you have a look at `/objects/:id` response you'll see that fields as 'id' are **integer** other like 'latitude' and 'longitude' of geo tag are **float** and **dates are formatted in ISO-8601**. `ApiFormatter` Component with a little help from Models takes care of it.
