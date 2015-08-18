@@ -282,7 +282,7 @@ If *:name* corresponds to a **section** or a **publication** then the response w
 
 **Request type: GET**
 
-Return a paginated list of objects that are descendants of the frontend publication. The response will usually be an array of objects as shown below.
+Return a paginated list of objects that are descendants of the frontend publication. The response will be an array of objects as shown below.
 
 ### Get a list of related objects /objects/:name/:filter_type
 
