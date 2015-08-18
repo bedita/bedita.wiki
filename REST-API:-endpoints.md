@@ -11,6 +11,7 @@ A frontend app enabled to consume REST API exposes a set of default endpoints:
  * [Revoking a refresh token](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#revoking-a-refresh-token-authrefresh_token) `DELETE /auth/:refresh_token`
 * [/objects](#objects)
  * [Get an object](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-an-object-objectsname) `GET /objects/:name`
+ * [Get a list of publication's descendants](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-a-list-of-publications-descendants-objects) `GET /objects`
  * [Get a list of related objects](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-a-list-of-related-objects-objectsnamefilter_type)
     * [Get a list of children](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-a-list-of-children-objectsnamechildren) `GET /objects/:name/children`
     * [Get a list of children of type sections](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-a-list-of-children-of-type-section-objectsnamesections) `GET /objects/:name/sections`
@@ -279,7 +280,9 @@ If *:name* corresponds to a **section** or a **publication** then the response w
 ```
 ### Get a list of publication's descendants /objects
 
-Return a paginated list of objects that are descendants of the frontend publication. The response will usually be an array of objects as shown below. 
+**Request type: GET**
+
+Return a paginated list of objects that are descendants of the frontend publication. The response will usually be an array of objects as shown below.
 
 ### Get a list of related objects /objects/:name/:filter_type
 
