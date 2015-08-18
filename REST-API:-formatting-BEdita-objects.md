@@ -95,7 +95,7 @@ Another useful task of `ApiFormatter` is to clean unwanted fields from data expo
 
 ### Add fields to remove from configuration
 
-In `config/frontend.cfg.php` is possible to customize which fields exposed by default you want to remove from results.
+In `config/frontend.ini.php` or `config/frontend.cfg.php` is possible to customize which fields exposed by default you want to remove from results.
 
 ```php
 $config['api'] = array(
