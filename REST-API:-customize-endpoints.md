@@ -99,6 +99,10 @@ protected $allowedObjectsFilter = array(
             'relations',
             'children'
         ),
+        'put' => array(
+            'relations',
+            'children'
+        ),
         'delete' => array(
             'relations',
             'children'
