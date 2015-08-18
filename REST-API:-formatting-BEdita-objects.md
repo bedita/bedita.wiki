@@ -1,4 +1,4 @@
-* [Introducing the `ApiFormatter` Component]()
+* [Introducing the `ApiFormatter` Component](https://github.com/bedita/bedita/wiki/REST-API:-formatting-BEdita-objects#introducing-the-apiformatter-component)
 * [Help ApiFormatter to cast object fields in the right way](https://github.com/bedita/bedita/wiki/REST-API:-formatting-BEdita-objects#help-apiformatter-to-cast-object-fields-in-the-right-way)
 * [Remove unwanted fields](https://github.com/bedita/bedita/wiki/REST-API:-formatting-BEdita-objects#remove-unwanted-fields)
   * [Add fields to remove from configuration](https://github.com/bedita/bedita/wiki/REST-API:-formatting-BEdita-objects#add-fields-to-remove-from-configuration)
