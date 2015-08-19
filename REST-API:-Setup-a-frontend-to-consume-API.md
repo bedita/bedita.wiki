@@ -4,7 +4,7 @@ To use REST API in your frontend app you need the next BEdita 3.6.0 version. You
 
 **Important**
 
-Because of authentication is handled using [Json Web Token](http://jwt.io) ([IETF](https://tools.ietf.org/html/draft-ietf-oauth-json-web-token-32)) and the JWT is digital signed using `'Security.salt'` you should always remember to change it in `app/config/core.php` file:
+Because of authentication is handled using [Json Web Token](http://jwt.io) ([IETF](https://tools.ietf.org/html/rfc7519)) and the JWT is digital signed using `'Security.salt'` you should always remember to change it in `app/config/core.php` file:
 
 ```php
 Configure::write('Security.salt', 'my-security-random-string');
