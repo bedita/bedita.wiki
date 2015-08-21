@@ -1,0 +1,52 @@
+By default all GET requests don't require that the client and the user are authenticated unless the object requested has permission on it. In that case the user has to authenticate and require the resource. Other operations as writing/deleting objects (POST, PUT, DELETE on `/objects` endpoint) are always protected instead and they always require authentication.
+
+The API follow a token based authentication flow using Json Web Token as `access_token` and an opaque token as `refresh_token` useful to renew the `access_token` without ask again the user credentials. See here to more detail on how to obtain the `access_token` and `refresh_token`.
+
+The `access_token` must be used in every request that require permission.
+To use the `access_token` it has to be send in HTTP headers as bearer token `Authorization: Bearer eyJ0eXAi.....`.
+
+All the logic to handle authentication is in `ApiAuth` component.
+
+## Customize authentication
+
+If you need to customize or change the authentication you can define your own auth component. To maintain the component method signature used in `ApiBaseController` your component should implements the interface `ApiAuthInterface`. 
+
+Remember that REST API are thinked to used token based authentication with the use of both `access_token` and `refresh_token` so the interface define methods to handle these tokens. If you need something different probably you would also override authenication methods of `ApiBaseController`.
+
+In case you only need some little change it should be better to directly extend `ApiAuth` component that already implements the interface, and override the methods you need.
+
+For example supposing you want to add additional check to user credentials, you can simply override `ApiAuth::authenticate()` method that which deals with it:
+
+```php
+App::import('Component', 'ApiAuth');
+
+class CustomAuthComponent extends ApiAuthComponent {
+
+    public function authenticate($username, $password, array $authGroupName = array()) {
+        // authentication logic here
+    }
+
+}
+```
+
+In `ApiController` replace `ApiAuth` with `CustomAuth`
+
+```php
+public $components = array(
+    'ResponseHandler' => array('type' => 'json'),
+    'ApiFormatter',
+    'ApiValidator',
+    'CustomAuth'
+);
+```
+
+and finally to activate the component all you have to do is define in configuration file `config/frontend.ini.php` the auth component you want to use.
+
+```php
+$config['api'] = array(
+    'baseUrl' => '/api',
+    'auth' => array(
+        'component' => 'CustomAuth'
+    )
+);
+```
