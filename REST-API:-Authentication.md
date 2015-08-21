@@ -11,7 +11,7 @@ All the logic to handle authentication is in `ApiAuth` component.
 
 If you need to customize or change the authentication you can define your own auth component. To maintain the component method signature used in `ApiBaseController` your component should implements the interface `ApiAuthInterface`. 
 
-Remember that REST API are thinked to used token based authentication with the use of both `access_token` and `refresh_token` so the interface define methods to handle these tokens. If you need something different probably you would also override authenication methods of `ApiBaseController`.
+Remember that REST API are thought to implement token based authentication with the use of both `access_token` and `refresh_token` so the interface define methods to handle these tokens. If you need something different probably you would also override authenication methods of `ApiBaseController`.
 
 In case you only need some little change it should be better to directly extend `ApiAuth` component that already implements the interface, and override the methods you need.
 
