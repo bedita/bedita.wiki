@@ -30,8 +30,10 @@ A frontend app enabled to consume REST API exposes a set of default endpoints:
  * [Delete an object](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#delete-an-object) `DELETE /objects/:name`
  * [Delete a relation between objects](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#delete-a-relation-between-objects) `DELETE /objects/:name/relations/:rel_name/:related_id`
  * [Remove child from a parent](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#remove-child-from-a-parent) `DELETE /objects/:name/children/:child_id`
-* /me
-* /poster
+* [/me](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#user-profile)
+ * [Obtain information about authenticated user](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#obtain-information-about-authenticated-user) `GET /me`
+* [/poster](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#poster)
+ * [Get the image representation of object *:id* as thumbnail url](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#get-the-image-representation-of-object-id-as-thumbnail-url) `GET /poster/:id`
 
 
 # Authentication
