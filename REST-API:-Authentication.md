@@ -27,7 +27,24 @@ The API follow a **token based authentication flow** using a [Json Web Token](ht
 The `access_token` must be used in every request that require permission.
 To use the `access_token` it has to be sent in HTTP headers as **bearer token** `Authorization: Bearer eyJ0eXAi.....`.
 
-All the logic to handle authentication is in `ApiAuth` component.
+Because of JWT is digital signed using `'Security.salt'` you should always remember to change it in `app/config/core.php` file:
+
+```php
+Configure::write('Security.salt', 'my-security-random-string');
+```
+
+It is possible to invalidate all `access_token` released simply changing that value.
+
+All the logic to handle authentication is in `ApiAuth` component and `ApiBaseController` use it for you so authentication works out of the box. 
+If you need to protect [custom endpoints](https://github.com/bedita/bedita/wiki/REST-API:-customize-endpoints) you have to add to custom method
+
+```php
+protected function customEndPoint() {
+    if (!$this->ApiAuth->identify()) {
+        throw new BeditaUnauthorizedException();
+    }    
+}
+```
 
 ## Customize authentication
 
