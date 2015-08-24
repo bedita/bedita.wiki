@@ -1,6 +1,6 @@
 By default all GET requests don't require client and user authenticatication unless the object requested has permission on it. In that case the user has to be authenticated before require the resource. Other operations as writing/deleting objects (POST, PUT, DELETE on `/objects` endpoint) are always protected instead and they always require authentication.
 
-The API follow a **token based authentication flow using a [Json Web Token](http://jwt.io) as `access_token` and an opaque token as `refresh_token` useful to renew the `access_token` without ask again the user credentials. See [here](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#obtain-an-access-token) to more details on how to obtain `access_token` and `refresh_token`.
+The API follow a **token based authentication flow** using a [Json Web Token](http://jwt.io) as `access_token` and an opaque token as `refresh_token` useful to renew the `access_token` without ask again the user credentials. See [here](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#endpoint-auth) to more details on how to obtain `access_token` and `refresh_token`.
 
 ```
 +--------+                                     +---------------+
@@ -25,7 +25,7 @@ The API follow a **token based authentication flow using a [Json Web Token](http
 ```
 
 The `access_token` must be used in every request that require permission.
-To use the `access_token` it has to be send in HTTP headers as **bearer token** `Authorization: Bearer eyJ0eXAi.....`.
+To use the `access_token` it has to be sent in HTTP headers as **bearer token** `Authorization: Bearer eyJ0eXAi.....`.
 
 All the logic to handle authentication is in `ApiAuth` component.
 
@@ -37,7 +37,7 @@ Remember that REST API are thought to implement token based authentication with 
 
 In case you only need some little change it should be better to directly extend `ApiAuth` component that already implements the interface, and override the methods you need.
 
-For example supposing you want to add additional check to user credentials, you can simply override `ApiAuth::authenticate()` method that which deals with it:
+For example supposing you want to add additional check to user credentials, you can simply override `ApiAuth::authenticate()` method which deals with it:
 
 ```php
 App::import('Component', 'ApiAuth');
@@ -72,3 +72,5 @@ $config['api'] = array(
     )
 );
 ```
+
+In `ApiController` you have access to `CustomAuth` instance in `$this->ApiAuth` attribute.
