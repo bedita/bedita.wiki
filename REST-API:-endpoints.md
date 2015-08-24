@@ -695,7 +695,7 @@ Return information about current authenticated user
 
 ## endpoint: /poster/:id
 
-### Get the image representation as thumbnail url of object *:id*
+### Get the image representation of object *:id* as thumbnail url
 
 **Request type: GET**
 
