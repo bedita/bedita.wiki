@@ -676,3 +676,49 @@ If the relation is succesfully deleted *204 No Content* HTTP status code is sent
 To remove an existent child of an object the endpoint `/objects/:name/children/:child_id` can be used, where *:name* is the object id or nickname of parent and *:child_id* is id of the child object. Note that the child will be only removed from parent's tree but it continue to exist. 
 
 If *:child_id* is succesfully removed from *:name* children a **204 No Content** HTTP status code is sent. Further requests to remove the same child will return a **404 Not Found** HTTP status code.
+
+# User profile
+
+## endpoint: /me
+
+### Obtain information about authenticated user
+
+**Request type: GET**
+
+**Conditions:** User has to be [authenticated](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#authentication)
+
+Return information about current authenticated user
+
+# Poster
+
+## endpoint: /poster/:id
+
+### Get the image representation as thumbnail url of object *:id*
+
+**Request type: GET**
+
+Return the thumbnail url of an image representation of the object *:id*. The thumbnail returned depends from the object type of *:id* and from its relations, in particular:
+
+1. if object *:id* has a 'poster' relation with an image object then it returns a thumbnail of that image
+2.else if the object is an image object then it returns a thumbnail of the object
+3. else if the object has an 'attach' relation with an image object then it returns a thumbnail of that image
+
+The response will be
+
+```json
+{
+  "api": "poster",
+  "data": {
+    "id": 5,
+    "uri": "http://media.server/path/to/thumb/thumbnail.jpg"
+  },
+  "method": "get",
+  "params": [],
+  "url": "https://example.com/api/poster/5"
+}
+```
+
+**Query Url Parameters** 
+
+* `width` the thumbnail width
+* `height` the thumbnail height
