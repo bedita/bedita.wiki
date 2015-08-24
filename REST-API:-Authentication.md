@@ -1,9 +1,31 @@
-By default all GET requests don't require that the client and the user are authenticated unless the object requested has permission on it. In that case the user has to authenticate and require the resource. Other operations as writing/deleting objects (POST, PUT, DELETE on `/objects` endpoint) are always protected instead and they always require authentication.
+By default all GET requests don't require client and user authenticatication unless the object requested has permission on it. In that case the user has to be authenticated before require the resource. Other operations as writing/deleting objects (POST, PUT, DELETE on `/objects` endpoint) are always protected instead and they always require authentication.
 
-The API follow a token based authentication flow using Json Web Token as `access_token` and an opaque token as `refresh_token` useful to renew the `access_token` without ask again the user credentials. See here to more detail on how to obtain the `access_token` and `refresh_token`.
+The API follow a **token based authentication flow using a [Json Web Token](http://jwt.io) as `access_token` and an opaque token as `refresh_token` useful to renew the `access_token` without ask again the user credentials. See [here](https://github.com/bedita/bedita/wiki/REST-API:-endpoints#obtain-an-access-token) to more details on how to obtain `access_token` and `refresh_token`.
+
+```
++--------+                                     +---------------+
+|        |--(A)- Authorization Request ------->|   Resource    |
+|        |                                     |     Owner     |
+|        |<-(B)-- Authorization Grant ---------|               |
+|        |                                     +---------------+
+|        |
+|        |                                     +---------------+
+|        |--(C)-- Authorization Grant -------->| Authorization |
+| Client |                                     |     Server    |
+|        |<-(D)----- Access Token (JWT) -------|               |
+|        |                and                  |               |
+|        |           Refresh Token             |               |
+|        |                                     +---------------+
+|        |
+|        |                                     +---------------+
+|        |--(E)----- Access Token (JWT) ------>|    Resource   |
+|        |                                     |     Server    |
+|        |<-(F)--- Protected Resource ---------|               |
++--------+                                     +---------------+
+```
 
 The `access_token` must be used in every request that require permission.
-To use the `access_token` it has to be send in HTTP headers as bearer token `Authorization: Bearer eyJ0eXAi.....`.
+To use the `access_token` it has to be send in HTTP headers as **bearer token** `Authorization: Bearer eyJ0eXAi.....`.
 
 All the logic to handle authentication is in `ApiAuth` component.
 
