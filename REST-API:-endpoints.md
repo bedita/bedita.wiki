@@ -39,6 +39,7 @@ A frontend app enabled to consume REST API exposes a set of default endpoints:
 ## endpoint: /auth
 
 It used to retrieve an `access_token` to access protected items, renew `access_token` and remove permissions. The `access_token` is a [Json Web Token](http://jwt.io) ([IETF](https://tools.ietf.org/html/rfc7519)).
+More info on authentication [here](https://github.com/bedita/bedita/wiki/REST-API:-Authentication)
 
 **Important**
 
