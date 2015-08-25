@@ -151,36 +151,6 @@ Example: 1 publication, 2 sections, 1 document (in both sections) with attached 
 ```
 
 
-### Alternative Structure ###
-
-Evaluate if it's better. Changes involve only objects (it uses id as key) and relations (it uses switch as key)
-
-```javascript
-"objects": {
-
-    1: {
-        "id": 1,
-        "objectType": "custom_type",
-        "title": "Custom Title",
-        "description": "Custom Description",
-    },
-    34: {... }
-
-}
-
- "relations": {
-    "attach" : [{
-      "idLeft": 4,
-      "idRight": 5,
-      "switch": "attach",
-      "params": {}
-    },
-    ...
-    ],
-    "seealso": []
-  },
-```
-
 ## XML Example ##
 This is an early draft. The XML format aims to be as similar as possible to the JSON standard, as it will be automatically converted into the JSON format, then imported as that.
 
