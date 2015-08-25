@@ -72,17 +72,6 @@ class CustomAuthComponent extends ApiAuthComponent {
 }
 ```
 
-In `ApiController` replace `ApiAuth` with `CustomAuth`
-
-```php
-public $components = array(
-    'ResponseHandler' => array('type' => 'json'),
-    'ApiFormatter',
-    'ApiValidator',
-    'CustomAuth'
-);
-```
-
 and finally to activate the component all you have to do is define in configuration file `config/frontend.ini.php` the auth component you want to use.
 
 ```php
@@ -94,4 +83,4 @@ $config['api'] = array(
 );
 ```
 
-In `ApiController` you have access to `CustomAuth` instance in `$this->ApiAuth` attribute.
+In `ApiController` you will have access to `CustomAuth` instance by `$this->ApiAuth` attribute.
