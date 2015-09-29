@@ -8,12 +8,16 @@
 
 ### Levels
 
- * **debug** to people more than just developers (IT, sysadmins, etc) - no action
- * **info** generally useful information to log (service start/stop, configuration assumptions, etc). Info I want to always have available but usually dont care about under normal circumstances. This is my out-of-the-box config level
- * **warn** anything that can potentially cause application oddities, but for which I am automatically recoverring (such as switching from a primary to backup server, retrying an operation, missing secondary data, etc)
- * **error** any error which is fatal to the operation but not the service or application (cant open a required file, missing data, etc). These errors will force user (administrator, or direct user) intervention. These are usually reserved (in my apps) for incorrect connection strings, missing services, etc.
- * **fatal** any error that is forcing a shutdown of the service or application to prevent data loss (or further data loss). I reserve these only for the most heinous errors and situations where there is guaranteed to have been data corruption or loss.
+Definitions, examples and actions:
+
+ * **debug** detailed information on the flow through the system (rest request/response) -> no action
+ * **info** interesting/useful runtime events (service start/stop, configuration assumptions) -> no action
+ * **warn** runtime situations undesirable or unexpected, but not necessarily "wrong", anything that can potentially cause application oddities, resumable errors (retrying an operation, use of deprecated APIs, poor use of API, missing secondary data) -> analyze to find potential errors
+ * **error** runtime error fatal to the operation but not the service or application (cant open a required file, missing data) -> intervention needed from developer, user ora sysadmin
+ * **fatal** critical/severe error forcing a shutdown of service/application, risk of data loss/corruption (db connection error) -> immediate action from sysadmin or developer
 
 ### Log files
 
-Each level should be logged in a file with same name: debug level is found in debug.log files, warn in warn.log and so on...
+Cake convention on files, usually each level logged in a file with same name: **debug ** level is found in _debug.log_ files, **warn** in _warn.log_ and so on...exceptions:
+ * **debug** and **info** could be both in _debug.log_
+ * **error** and **fatal** could be in same _error.log_
