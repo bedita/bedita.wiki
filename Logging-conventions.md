@@ -3,6 +3,7 @@
  * http://commons.apache.org/proper/commons-logging/guide.html#Message%20Priorities/Levels 
  * https://docs.jboss.org/process-guide/en/html/logging.html
  * http://stackoverflow.com/questions/2031163/when-to-use-log-level-warn-vs-error
+ * http://dev.splunk.com/view/logging-best-practices/SP-CAAADP6
 
 ## Conventions
 
@@ -21,3 +22,10 @@ Definitions, examples and actions:
 Cake convention on files, usually each level logged in a file with same name: **debug** level is found in _debug.log_ files, **warn** in _warn.log_ and so on...exceptions:
  * **debug** and **info** could be both in _debug.log_
  * **error** and **fatal** could be in same _error.log_
+
+### Best practices
+
+ * keep multi-line events to a minimum, even better: avoid multi-line events and/or use specific log files for that purpose
+ * use IDs like user id or object id, tremendously helpful when debugging or gathering analytics.
+ * create events that humans can read and log more than just debugging events, put semantic meaning, log anything that may be interesting or useful in debugging/analytics
+ * identify the source such as class, function, or filename
