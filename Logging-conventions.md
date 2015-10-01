@@ -21,7 +21,9 @@ Definitions, examples and actions:
 
 Cake convention on files, usually each level logged in a file with same name: **debug** level is found in _debug.log_ files, **warn** in _warn.log_ and so on...exceptions:
  * **debug** and **info** could be both in _debug.log_
+ * **debug** and **info** logs for some particular actions/contexts could go in other files like _auth.log_, _rest.log_, _export.log_ to better isolate the relative flow/events
  * **error** and **fatal** could be in same _error.log_
+ * multi-line events should stay in other files like _exception.log_ that may contain details of an error (stack trace, data arrays)
 
 ### Best practices
 
