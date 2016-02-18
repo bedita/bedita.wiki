@@ -14,8 +14,9 @@ Where `type` must be one of:
   * test
 
 Examples:
- * `#1234 fix: mega controller bug resolved`
- * `#5678 feat: gravitational waves support added`
+ * `#1234 fix: resolve mega controller bug`
+ * `#5678 feat: add gravitational waves support`
+ * `bedita/otherproject#999 docs: add "supersimmetry theory for dummies" section to wiki`
 
 Exceptions:
  * if commit is not linked to an issue ti should be a minor one, we may use `[minor]` as a prefix, examples:
