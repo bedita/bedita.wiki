@@ -6,6 +6,7 @@ Recommended form for commit is
 **`#<issue-number> <type>: message`**
 
 Where `type` must be one of:
+  * chore
   * docs
   * feat
   * fix
