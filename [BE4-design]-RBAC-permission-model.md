@@ -22,3 +22,21 @@ See also NIST standard http://csrc.nist.gov/groups/SNS/rbac/
   - preview - some roles may have a preview, but not see object details 
  * If permissions are not going to change over time we may use bitwise flags as proposed [here](https://github.com/bedita/bedita/issues/574) - otherwise on `operation` field is necessary
  * Hierarchy: in RBAC roles may have a hierarchical structure where a *subrole* inherits all permissions of its *superrole* - in this case we could force a limited number of levels to avoid complex hierarchies
+
+---
+
+Previous article *Groups and Permissions proposal* by @fquffio
+
+Groups
+======
+
+- Groups are stored within the `profiles` table. They are BE objects of type `group` (that can be extended)
+- Users (thought as records of the `users` table) are not directly associated to Groups. Their user profiles (BE objects stored in the `profiles` table with a `user_id` foreign key) are related to Groups in their place. This allows user profiles to be related to objects that extend the Group object, and to take advantage of the powerful relations system to handle more complex scenarios.
+
+Permissions
+===========
+
+- Any object that has a record in the `profiles` table can be related to another BE object with a relation of type "permission".
+- In order to improve efficiency, such relations are not stored in the `object_relations` table just like any other relation. Instead, they are stored in a separate `object_permissions` table.
+- Permissions can be associated to Groups or Profiles in the very same fashion. The authorization component will not be able to distinguish the two. The authentication component will be responsible to store in session data a list of IDs of relevant Profiles, Groups or any extension of them that are related by any means to the current user, thus relevant in order to determine their permissions.
+- Permissions are handled using bitwise masks as described [here](https://github.com/bedita/bedita/issues/574) (second proposal and following comments). A further "context" flag might be added to provide support for very exotic permission scenarios, even though it would probably add much complexity to both logic and UI.
