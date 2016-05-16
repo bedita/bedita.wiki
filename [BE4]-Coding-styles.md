@@ -20,9 +20,9 @@ For example valid rules are:
  * join tables should be named after their model tables, arranged in alphabetical order: use `apples_zebras` and not `zebras_apples`
  * primary key constraints may not have a name, use `PRIMARY KEY(field)` is fine
  * ALL constraints except a primary key constraint must be named according to the following naming convention:
- `<table-name>_<column-name>_<suffix>` (like `users_name_uq` or `profiles_user_id_idx`) where suffix depends on the constraint type and should be one of:
-  - foreign key	_fk
-  - index       _idx
-  - unique	_uq
-  - check       _ck
-  - not null	_nn
+ `<table-name>_<constraint-name>_<suffix>` (like `users_name_uq` or `profiles_userid_idx`) where `constraint-name` may be a field name, but MUST be a unique name between table constraints; `table-name` and `constraint-name` should not contain underscore `_` characters, for table names use dashes `-` instead; `suffix` depends on the constraint type and should be one of:
+  - foreign key	`_fk`
+  - index       `_idx`
+  - unique	`_uq
+  - check       `_ck`
+  - not null	`_nn`
