@@ -23,6 +23,6 @@ For example valid rules are:
  `<table-name>_<constraint-name>_<suffix>` (like `users_name_uq` or `profiles_userid_idx`) where `constraint-name` may be a field name, but MUST be a unique name between table constraints; `table-name` and `constraint-name` should not contain underscore `_` characters, for table names use dashes `-` instead; `suffix` depends on the constraint type and should be one of:
   - foreign key	`_fk`
   - index       `_idx`
-  - unique	`_uq
+  - unique	`_uq`
   - check       `_ck`
   - not null	`_nn`
