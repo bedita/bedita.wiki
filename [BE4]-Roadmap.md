@@ -38,6 +38,7 @@ The first beta release of BEdita4 will include:
 
 
 The second beta release of BEdita4 will include:
+ * objects permissions system
  * annotations
  * categories and tags
  * notification system
