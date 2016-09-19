@@ -17,6 +17,7 @@ The first alpha release of BEdita4 will include:
 
 The second alpha release of BEdita4 will include:
  * object cache
+ * `/relations` endpoint
  * **events**, **locations** and **links** core object types
  * complete PostresSQL and SQLite support
  * tree/folder system, and **folder** core objects
