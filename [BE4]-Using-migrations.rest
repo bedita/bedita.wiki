@@ -64,7 +64,7 @@ Recommendations
 
   In some edge cases, though, this procedure, while being highly discouraged, can be useful or even necessary. For instance, if a migration class has a bug that prevents that migration from properly running on a specific database vendor, the only possible way to "unlock" such a situation is to fix that incompatibility in that migration class.
 
-  As a rule of thumb, making changes to existing migrations is socially acceptable on development branches, while should be a rare exception after the relative Pull Request has been merged.
+  As a rule of thumb, making changes to existing migrations is socially acceptable on development branches, while should be a rare exception after the related Pull Request has been merged.
 * Always test your migration classes against different backends! Unless you have changed the structure of your ``config/app.php``, you can use the ``DATABASE_URL`` environment variable to easily run migrations on other databases::
 
       DATABASE_URL='mysql://bedita@localhost/bedita_test' bin/cake migrations migrate
