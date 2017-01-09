@@ -1,0 +1,72 @@
+Getting started
+===============
+
+Getting started with migrations is pretty easy: be sure to have your database connection properly set up (database exists, credentials in your ``config/app.php`` are up-to-date, …), then run::
+
+    bin/cake db_admin init
+
+If your database is not empty, you'll be prompted to drop **ALL** existing tables. You'll also be prompted to load an initial set of data in your database — a minimum set of data is loaded regardless of this choice.
+
+This command can also be used in unattended shells by appending the ``--[no-]force`` and ``--[no-]seed`` command line options, that will answer the questions mentioned above without waiting for a keyboard input.
+
+Using the wizard
+----------------
+
+If you're very lazy, or you have just cloned BEdita source repository, you might prefer to use our wizard instead. 
+
+The wizard will lead you through the process of setting up database connection, initializing the schema, and setting up your first administrator user. To start the wizard, run::
+
+    bin/cake bedita setup
+
+Updating your schema
+====================
+
+As new migrations become available, you can update your schema by running::
+
+    bin/cake migrations migrate
+
+It is safe to run this command as many times as you wish. If you're thinking of some Git hook that runs this command after every ``git pull`` or ``git checkout``, go for it.
+
+Making schema changes
+=====================
+
+When developing features that require schema changes, you can directly update your tables in the database. Then, when you're ready to commit, be sure to create a new migration class that reflects such changes and allows other developers to apply the same changes in their local environments. The new migration can be created running::
+
+    bin/cake bake migration_diff YourNewMigrationName
+
+Be sure to provide an unique name as migration name, and to be as much concise and explicative as possibile.
+
+Caveats
+-------
+
+In most cases, for trivial changes, the command above should be enough to do the trick. However, keep in mind that:
+
+* **COLUMN RENAMES CANNOT BE DETECTED**, so the automatic tool will try to delete the old column and add a new one, which is very likely to result in data loss — you'll need to make manual changes in the migration class in this case.
+* Not all database vendors support the same column types. For some column types (notably ``enum`` and ``json``) you might want to do something like::
+
+        $columnTypes = $this->getAdapter()->getColumnTypes();
+        $enum = in_array('enum', $columnTypes) ? 'enum' : 'string';
+
+        $this->table('my_table')
+            ->addColumn('my_column', $enum, [
+                'comment' => 'sample enum column',
+                'values' => ['value1', 'value2'],
+            ])
+            ->update();
+
+* Not all database vendors support the same set of options for all column types. For instance, PostgreSQL doesn't support ``limit`` clause for columns of type ``text``, thus that key **MUST** be ``null`` when running migrations against a PostgreSQL backend, or things will fail the hard way.
+
+Recommendations
+---------------
+
+* Usual concerns when using `DDL (Data Definition Language) <https://en.wikipedia.org/wiki/Data_definition_language>`_ apply. As an example, you should be *very* careful when adding any constraint (unique indexes or foreign key references) to an already existing column, and so on.
+* Do **NOT** make changes to existing migrations! Migrations, just like Git history, are supposed to be an add-only stack, and making changes to a migration that somebody else might have already run does defeat this purpose.
+
+  In some edge cases, though, this procedure, while being highly discouraged, can be useful or even necessary. For instance, if a migration class has a bug that prevents that migration from properly running on a specific database vendor, the only possible way to "unlock" such a situation is to fix that incompatibility in that migration class.
+
+  As a rule of thumb, making changes to existing migrations is socially acceptable on development branches, while should be a rare exception after the relative Pull Request has been merged.
+* Always test your migration classes against different backends! Unless you have changed the structure of your ``config/app.php``, you can use the ``DATABASE_URL`` environment variable to easily run migrations on other databases::
+
+      DATABASE_URL='mysql://bedita@localhost/bedita_test' bin/cake migrations migrate
+      DATABASE_URL='sqlite:///tmp/test.sql' bin/cake migrations migrate
+      DATABASE_URL='postgres://postgres@127.0.0.1/bedita_test' bin/cake migrations migrate
