@@ -70,3 +70,5 @@ Recommendations
       DATABASE_URL='mysql://bedita@localhost/bedita_test' bin/cake migrations migrate
       DATABASE_URL='sqlite:///tmp/test.sql' bin/cake migrations migrate
       DATABASE_URL='postgres://postgres@127.0.0.1/bedita_test' bin/cake migrations migrate
+
+  If you're wondering about how to have several database vendors (and perhaps even several versions of each vendor) available in your local machine without unreasonably polluting your working environment, go `Docker <https://www.docker.com/>`_.
