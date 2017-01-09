@@ -41,7 +41,7 @@ Caveats
 
 In most cases, for trivial changes, the command above should be enough to do the trick. However, keep in mind that:
 
-* **COLUMN RENAMES CANNOT BE DETECTED**, so the automatic tool will try to delete the old column and add a new one, which is very likely to result in data loss — you'll need to make manual changes in the migration class in this case.
+* **COLUMN RENAMES CANNOT BE DETECTED**, so the automatic tool will try to delete the old column and add a new one, which will almost surely result in a severe data loss — you'll need to make manual changes in the migration class in this case.
 * Not all database vendors support the same column types. For some column types (notably ``enum`` and ``json``) you might want to do something like::
 
         $columnTypes = $this->getAdapter()->getColumnTypes();
