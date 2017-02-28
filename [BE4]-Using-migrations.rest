@@ -23,7 +23,7 @@ Updating your schema
 
 As new migrations become available, you can update your schema by running::
 
-    bin/cake migrations migrate
+    bin/cake migrations migrate --plugin BEdita/Core
 
 It is safe to run this command as many times as you wish. If you're thinking of some Git hook that runs this command after every ``git pull`` or ``git checkout``, go for it.
 
@@ -32,7 +32,7 @@ Making schema changes
 
 When developing features that require schema changes, you can directly update your tables in the database. Then, when you're ready to commit, be sure to create a new migration class that reflects such changes and allows other developers to apply the same changes in their local environments. The new migration can be created running::
 
-    bin/cake bake migration_diff YourNewMigrationName
+    bin/cake bake migration_diff --plugin BEdita/Core YourNewMigrationName
 
 Be sure to provide an unique name as migration name, and to be as much concise and explicative as possibile.
 
@@ -42,6 +42,7 @@ Caveats
 In most cases, for trivial changes, the command above should be enough to do the trick. However, keep in mind that:
 
 * **COLUMN RENAMES CANNOT BE DETECTED**, so the automatic tool will try to delete the old column and add a new one, which will almost surely result in a severe data loss — you'll need to make manual changes in the migration class in this case.
+* **TABLE RENAMES CANNOT BE DETECTED** for the same reason as above, and the consequences would be similar if not worse.
 * Not all database vendors support the same column types. For some column types (notably ``enum`` and ``json``) you might want to do something like::
 
         $columnTypes = $this->getAdapter()->getColumnTypes();
@@ -55,6 +56,7 @@ In most cases, for trivial changes, the command above should be enough to do the
             ->update();
 
 * Not all database vendors support the same set of options for all column types. For instance, PostgreSQL doesn't support ``limit`` clause for columns of type ``text``, thus that key **MUST** be ``null`` when running migrations against a PostgreSQL backend, or things will fail the hard way.
+* When adding a new table to the database schema, its model class **MUST** be present in the ``BEdita/Core`` plugin *before* attempting to bake a migration. This happens because if a database table is not described by a model in the plugin we are baking a migration for, the ``Migrations`` plugin will assume that that table belongs to some other plugin or to the root application itself. Please note that this applies to joint tables as well, even if you wouldn't usually bake a dedicated model for such tables.
 
 Recommendations
 ---------------
