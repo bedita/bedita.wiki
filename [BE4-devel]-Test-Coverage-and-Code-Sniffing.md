@@ -21,7 +21,6 @@ $ cd /path/to/bedita4
 $ vendor/bin/phpcs --config-set installed_paths vendor/cakephp/cakephp-codesniffer
 $ vendor/bin/phpcs --config-set default_standard CakePHP
 $ vendor/bin/phpcs --config-set colors 1
-$ vendor/bin/phpcs --config-show
 ```
 
 Check installed coding standards
@@ -30,8 +29,8 @@ $ vendor/bin/phpcs -i
 The installed coding standards are PHPCS, Squiz, MySource, PSR1, PEAR, PSR2, Zend and CakePHP
 ```
 
-Perform check on php files inside `plugins`
+Perform check on BEdita4 PHP files
 ```
-$ vendor/bin/phpcs -n -p --extensions=php --standard=vendor/cakephp/cakephp-codesniffer/CakePHP ./plugins
+$ vendor/bin/phpcs -n -p --extensions=php --standard=vendor/cakephp/cakephp-codesniffer/CakePHP --ignore=/Migrations/,/Seeds/ ./config ./src ./tests ./plugins/*/*/config ./plugins/*/*/src ./plugins/*/*/tests
 ```
 
