@@ -36,6 +36,10 @@ When developing features that require schema changes, you can directly update yo
 
 Be sure to provide an unique name as migration name, and to be as much concise and explicative as possibile.
 
+Migration file will be automatically created with a date time prefix like `20170327145820_`.
+
+Once the requirements in following paragraphs, **Caveats** and **Recommendations**, are fulfilled you may commit your new migration: to do so you need to commit this migration file and the newly updated ``config/Migrations/schema-dump-default.lock`` file.
+
 Caveats
 -------
 
