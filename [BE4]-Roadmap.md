@@ -16,7 +16,7 @@ The first alpha release of BEdita4 will include:
 
 The second alpha release of BEdita4 will include:
  * basic search
- * complete `/relations` and `/object_types` endpoints
+ * complete `/relations`, `/object_types` and `/admin` endpoints
  * `/files` endpoint - file upload
  * `/media` endpoint and core media object types like **images**, **videos**, **audio**
  * notification system
