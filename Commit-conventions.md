@@ -14,15 +14,19 @@ Where `type` must be one of:
   * style
   * test
 
-Examples:
+## Examples
+
  * `#1234 fix: resolve mega controller bug`
  * `#5678 feat: add gravitational waves support`
  * `bedita/otherproject#999 docs: add "supersimmetry theory for dummies" section to wiki`
 
-Exceptions:
+## Exceptions:
  * if commit is not linked to an issue ti should be a minor one, we may use `[minor]` as a prefix, examples:
    1. `[minor] fix: typo correction`
    2. `[minor] style: coding style`
-
-
+ * if commit will be part of a new **Pull Request** on a dedicated branch `#<issue-number>` may be omitted
+ 
+## CI
+* to skip CI jobs, in case of trivial changes, simply add `[ci skip]` at the end of the commit message like:
+   * `[minor] docs: fix typo [ci skip]`
  
