@@ -1,6 +1,6 @@
 ## BEdita 4 official resources
 
- * Documentation: https://bedita.readthedocs.io/en/4-cactus/
+ * Documentation: https://docs.bedita.net
  * PHP API-doc: https://apidoc.bedita.net/4-cactus/
- * Website: https://www.bedita.net
+ * Website: https://www.bedita.com
 
