@@ -19,11 +19,11 @@ The second alpha release of BEdita4 will include:
 
  * [ ] official Docker image with installation instructions + Docker Compose
  * [ ] complete `/relations`, `/object_types` and `/admin` endpoints
+ * [ ] internal analytics
+ * [ ] profile analysis
  * [ ] core media object types like **images**, **videos**, **audio**
- * [ ] profiling tools
  * [ ] message queue integration (like RabbitMQ) 
  * [ ] notification system
- * [ ] internal analytics
 
 
 # 4.0.0.beta
