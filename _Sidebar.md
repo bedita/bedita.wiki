@@ -1,1 +1,0 @@
-BEdita INC
