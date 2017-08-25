@@ -4,7 +4,7 @@ Profiling with XHGui and Tideways require some steps to download, install and co
 Projects detailed installation and configuration informations can be found in every project homepage.
 We briefly describe a basic installation on unix machine and an example vhost setup to profile a BEdita instance.
 
-In our installation example `$XHGUI_HOME` is `/var/www/xhgui` and `$BEDITA_HOME` is `/var/www/be4`.
+In our installation example `$XHGUI_HOME` is `/var/www/xhgui` and `$BEDITA_HOME` is `/var/www/be4.lcl`.
 
 ## Install XHGui requirements
 
