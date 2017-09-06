@@ -1,3 +1,7 @@
+This page refers to **BEdita v3** - see [[Wiki Home|Home]] for **BEdita v4**
+
+***
+
 To prepare BEdita3 release packages follow these steps:
 
 ### Generate the package
