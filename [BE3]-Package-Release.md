@@ -1,4 +1,4 @@
-To prepare BEdita release package follow these steps:
+To prepare BEdita3 release packages follow these steps:
 
 ### Generate the package
 
