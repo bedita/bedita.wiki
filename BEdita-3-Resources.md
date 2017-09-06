@@ -1,4 +1,4 @@
-This is the main BEdita v3 wiki page
+This is the main **BEdita v3** wiki page
 
  * BEdita website: https://www.bedita.com/
  * BEdita3 docs: http://docs3.bedita.net
