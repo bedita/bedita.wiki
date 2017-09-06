@@ -13,7 +13,7 @@ The first alpha release of BEdita4 will include:
  - [x] basic search
 
 
-# ~4.0.0.alpha~ (completed)
+# ~4.0.0.alpha2~ (completed)
 
 The second alpha release of BEdita4 will include:
 
