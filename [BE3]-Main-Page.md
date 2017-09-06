@@ -1,9 +1,12 @@
-Welcome to the BEdita3 wiki!
+This is the main BEdita v3 wiki page
 
- * BEdita website: http://www.bedita.com/
- * BEdita docs: http://docs.bedita.com/
- * BEdita api doc: http://api.bedita.com/
- * BEdita support on Google Group: https://groups.google.com/forum/#!forum/bedita
+ * BEdita website: https://www.bedita.com/
+ * BEdita3 docs: http://docs3.bedita.net
+ * BEdita3 REST API documentation: https://docs.bedita.net/en/stable/
+ * BEdita3 PHP apidoc: https://apidoc.bedita.net/3-stable/
+ * BEdita support on Google Group: https://groups.google.com/forum/#!forum/bedita (dismissed)
+
+***
 
 Tips to install BEdita3
 
