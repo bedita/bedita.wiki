@@ -1,3 +1,7 @@
+This page refers to **BEdita v3** - see [[Wiki Home|Home]] for **BEdita v4**
+
+***
+
 # Format: 4-level structure #
 
  * **config** - declarations for specific settings (i.e. customProperties)
