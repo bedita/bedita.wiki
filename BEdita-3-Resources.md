@@ -26,7 +26,9 @@ Now you can use the BEdita install wizard, opening with a browser the url http:/
 
 ***
 
-# PHP
+# Coding Styles
+
+## PHP
 
 We are starting to follow the **PHP Framework Interop Group** guidelines.
 Precisely:
@@ -78,7 +80,7 @@ With these exceptions and extensions:
 Our code at the moment doesn't follow to all these guidelines, but will in the future.
 
 
-# Javascript
+## Javascript
 
 This is document is a modified version of https://github.com/rwaldron/idiomatic.js
 
