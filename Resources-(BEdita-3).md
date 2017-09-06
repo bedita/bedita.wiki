@@ -1,4 +1,6 @@
-This is the main **BEdita v3** wiki page
+This page refers to **BEdita v3** - see [[Wiki Home|Home]] for **BEdita v4**
+
+***
 
  * BEdita website: https://www.bedita.com/
  * BEdita3 docs: http://docs3.bedita.net
