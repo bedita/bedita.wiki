@@ -13,26 +13,25 @@ The first alpha release of BEdita4 will include:
  - [x] basic search
 
 
-# 4.0.0.alpha2
+# ~4.0.0.alpha~ (completed)
 
 The second alpha release of BEdita4 will include:
 
- * [ ] official Docker image with installation instructions + Docker Compose
- * [ ] complete `/relations`, `/object_types` and `/admin` endpoints
- * [ ] internal analytics
- * [ ] profile analysis
- * [ ] core media object types like **images**, **videos**, **audio**
- * [ ] message queue integration (like RabbitMQ) 
- * [ ] notification system
-
+ * [x] official Docker image with installation instructions + Docker Compose
+ * [x] `/relations` endpoint 
+ * [x] complete `/object_types` 
+ * [x] `/admin` endpoints
+ * [x] profile analysis
 
 # 4.0.0.beta
 
 The first beta release of BEdita4 will include:
 
  * initial GraphQL support 
- * more advanced search
+ * core media object types like **images**, **videos**, **audio**
+ * notification system
  * object versioning
+ * internal analytics
  * translations - i18n
  * tree/folder system, and **folder** core objects
  
@@ -42,6 +41,8 @@ The first beta release of BEdita4 will include:
 The second beta release of BEdita4 will include:
 
  * improved GraphQL
+ * message queue integration (like RabbitMQ) 
+ * more advanced search
  * object cache
  * objects permissions system
  * annotations, categories and tags
