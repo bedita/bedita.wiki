@@ -1,1 +1,0 @@
-Moved [here](http://bedita.readthedocs.org)
