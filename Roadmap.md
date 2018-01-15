@@ -23,27 +23,26 @@ The second alpha release of BEdita4 will include:
  * [x] `/admin` endpoints
  * [x] profile analysis
 
-# 4.0.0.beta
+# 4.0.0-beta
 
 The first beta release of BEdita4 will include:
 
- * initial GraphQL support 
- * core media object types like **images**, **videos**, **audio**
- * notification system
- * object versioning
- * internal analytics
- * translations - i18n
+ * [x] better support of JSON Schema in properties' modelling
+ * [x] initial GraphQL support 
+ * [x] core media object types like **images**, **videos**, **audio**
+ * [x] internal analytics
+
+# future
+
+ * thumbnail
+ * oauth client authentication
  * tree/folder system, and **folder** core objects
- 
-
-# 4.0.0.beta2
-
-The second beta release of BEdita4 will include:
-
- * improved GraphQL
- * message queue integration (like RabbitMQ) 
- * more advanced search
- * object cache
+ * translations - i18n
  * objects permissions system
+ * more advanced search
+ * improved GraphQL
+ * message queue integration (like RabbitMQ)
+ * notification system
  * annotations, categories and tags
-
+ * object versioning
+ * objects cache
