@@ -4,5 +4,7 @@
 * `make release VERSION=v4.x.x GITHUB_USER=### GITHUB_TOKEN=###` use GITHUB_TOKEN if 2FA is enabled
   * this will do a lot of things, create tags, update api and core repo. update version in `Core/config/bedita.ini`.... 
 
-* create release notes on github & news on bedita.com (same content)
+* add new media with remote URL of `tar.gz` in manage.bedita.net
+* create release notes on github & news on bedita.com (same content) - change https://manage.bedita.net/documents/view/113 and Download relation accordingly
+
 * review README.md and docs
