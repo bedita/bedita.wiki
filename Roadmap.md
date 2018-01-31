@@ -23,7 +23,7 @@ The second alpha release of BEdita4 will include:
  * [x] `/admin` endpoints
  * [x] profile analysis
 
-# 4.0.0-beta
+# ~4.0.0-beta~ (completed)
 
 The first beta release of BEdita4 will include:
 
