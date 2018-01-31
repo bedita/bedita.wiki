@@ -32,17 +32,28 @@ The first beta release of BEdita4 will include:
  * [x] core media object types like **images**, **videos**, **audio**
  * [x] internal analytics
 
-# future
+# 4.0.0-beta2/RC (in progress)
 
- * thumbnail
+The second beta or RC release of BEdita4 will include:
+
+ * [ ] thumbnail generation
+ * [ ] tree/folder system, and **folder** core objects
+ * [ ] improved GraphQL, native GraphQL support
+
+# 4.0.0 
+
  * oauth client authentication
- * tree/folder system, and **folder** core objects
  * translations - i18n
  * objects permissions system
- * more advanced search
- * improved GraphQL
+
+# 4.0.1
+
+ * more advanced search (ElasticSearch?)
  * message queue integration (like RabbitMQ)
  * notification system
+
+# 4.0.2
+
  * annotations, categories and tags
  * object versioning
  * objects cache
