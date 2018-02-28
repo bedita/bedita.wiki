@@ -32,7 +32,7 @@ Making schema changes
 
 When developing features that require schema changes, you can directly update your tables in the database. Then, when you're ready to commit, be sure to create a new migration class that reflects such changes and allows other developers to apply the same changes in their local environments. The new migration can be created running::
 
-    bin/cake bake migration_diff --plugin BEdita/Core YourNewMigrationName
+    bin/cake bake migration_diff --plugin BEdita/Core YourNewMigrationName -t BEdita/Core
 
 Be sure to provide an unique name as migration name, and to be as much concise and explicative as possibile.
 
