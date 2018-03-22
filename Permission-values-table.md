@@ -6,10 +6,10 @@ Every permission is a four figures binary number from `0b0000` to `0b1111`, from
 The first two figures are related to `write` permissions, the last two to `read` permissions.
 
 For each read or write access combinations are:
- * 0b00 - Deny access
- * 0b01 - Mine
- * 0b10 - Block
- * 0b11 - Allow access  
+ * `0b00` - Deny access
+ * `0b01` - Mine
+ * `0b10` - Block
+ * `0b11` - Allow access  
 
 ## Fomula
 
