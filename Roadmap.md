@@ -36,9 +36,9 @@ The first beta release of BEdita4 will include:
 
 The second beta release of BEdita4 will include:
 
- * thumbnail generation
- * tree/folder system, and **folder** core objects
- * schema info improvements
+ * [x] thumbnail generation
+ * [x] tree/folder system, and **folder** core objects
+ * [x] schema info improvements
 
 # 4.0.0-RC (in progress)
 
