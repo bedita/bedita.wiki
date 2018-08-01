@@ -40,24 +40,32 @@ The second beta release of BEdita4 will include:
  * [x] tree/folder system, and **folder** core objects
  * [x] schema info improvements
 
-# 4.0.0-RC (in progress)
+# ~4.0.0-RC~ (completed)
 
-The second beta or RC release of BEdita4 will include:
+The first RC release of BEdita4 will include:
 
- * [ ] oauth2 client authentication
- * [ ] translations - i18n
- * [ ] improved GraphQL, native GraphQL support
+ * [X] oauth2 client authentication
+ * [X] annotations
+ * [X] translations - i18n
+ * [X] folder write operations, ordering & filters
+ * [X] application configuration
 
 # 4.0.0 
 
- * annotations, categories and tags
- * object versioning
- * objects permissions system
+ * categories and tags
+ * object versioning/history
+ * OpenAPI support
+ * GraphQL improvements
 
 # 4.0.1
 
- * more advanced search (ElasticSearch?)
- * message queue integration (like RabbitMQ)
- * notification system
+ * objects permissions system
  * objects cache
+ * native GraphQL support
+
+# 4.0.2
+
+ * message queue integration (like RabbitMQ)
+ * more advanced search (ElasticSearch?)
+ * integrated notification system
 
