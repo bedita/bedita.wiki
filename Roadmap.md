@@ -50,20 +50,24 @@ The first RC release of BEdita4 will include:
  * [X] folder write operations, ordering & filters
  * [X] application configuration
 
-# 4.0.0 
+# 4.0.0
+
+ * Streams refactored to be dependent on and more integrated with objects they are related to
+ * Auth tokens stored on DB for session management
+ * Checks on uploaded files
+ * Handling of deleted users
+ * Trashed objects' fields won't collide with new objects
+
+# 4.1.0 
 
  * categories and tags
  * object versioning/history
  * OpenAPI support
- * GraphQL improvements
-
-# 4.0.1
-
  * objects permissions system
  * objects cache
  * native GraphQL support
 
-# 4.0.2
+# 4.2.0
 
  * message queue integration (like RabbitMQ)
  * more advanced search (ElasticSearch?)
