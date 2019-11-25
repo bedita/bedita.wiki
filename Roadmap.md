@@ -50,13 +50,11 @@ The first RC release of BEdita4 will include:
  * [X] folder write operations, ordering & filters
  * [X] application configuration
 
-# 4.0.0
+# ~4.0.0~ (completed)
 
- * Streams refactored to be dependent on and more integrated with objects they are related to
- * Auth tokens stored on DB for session management
  * Checks on uploaded files
- * Handling of deleted users
- * Trashed objects' fields won't collide with new objects
+ * Handling of deleted users, permanent removal and anonymization
+ * PHP 7.3 and Cake 3.8 complete support
 
 # 4.1.0 
 
@@ -64,11 +62,13 @@ The first RC release of BEdita4 will include:
  * object versioning/history
  * OpenAPI support
  * objects permissions system
- * objects cache
- * native GraphQL support
+ * Trashed objects' fields won't collide with new objects
 
 # 4.2.0
 
+ * objects cache
+ * native GraphQL support
+ * Auth tokens stored on DB for session management
  * message queue integration (like RabbitMQ)
  * more advanced search (ElasticSearch?)
  * integrated notification system
