@@ -60,12 +60,16 @@ The first RC release of BEdita4 will include:
 
  * categories and tags
  * object versioning/history
+ * User opt-out
+ * PHP 7.4 support
+ * MySQL 8 and MariaDB 10+ support
+
+# Future versions
+
+ * OAuth2 for applications (deprecate API KEYs) 
  * OpenAPI support
  * objects permissions system
  * Trashed objects' fields won't collide with new objects
-
-# 4.2.0
-
  * objects cache
  * native GraphQL support
  * Auth tokens stored on DB for session management
