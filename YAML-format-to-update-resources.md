@@ -57,6 +57,15 @@ create:
       inverse_name: attached_to
       inverse_label: "Attached To"
       description: "Attach relation"
+      # optional relation parameters
+      params:
+        definitions: {}
+        $schema: 'http://json-schema.org/draft-06/schema#'
+        type: object
+        properties:
+          type: 
+            type: string
+            description: 'The attach type'
       # list of object types on the relation's left side
       left:
         - documents
@@ -90,7 +99,23 @@ create:
 
     - name: mobile_os
       object: foos
+      # use custom property type above
       property: mobile_os
+
+    - name: foo_int
+      object: foos
+      property: integer
+      # optional parameters used to define a new column to define this property
+      is_column: true # default false, if true a new table column is created
+      # optional column attributes to add to column metadata
+      column_attributes: 
+        default: null
+        signed: false
+
+      
+
+
+
 
 ```
  
