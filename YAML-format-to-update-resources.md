@@ -48,7 +48,24 @@ create:
         - publish_end
       # is type enabled? default true
       enabled: 1
-     
+
+  # Relations   
+  relations:
+      # `name`, `inverse_name`, `left` and `right` are mandatory, other fields are optional
+    - name: attach
+      label: Attach
+      inverse_name: attached_to
+      inverse_label: "Attached To"
+      description: "Attach relation"
+      # list of object types on the relation's left side
+      left:
+        - documents
+        - foos
+      # list of object types on the relation's right side
+      right:
+        - files
+        - images
+  
 
   # Property Types
   property_types:
