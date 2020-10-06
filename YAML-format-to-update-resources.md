@@ -59,9 +59,8 @@ create:
       description: "Attach relation"
       # optional relation parameters
       params:
-        definitions: {}
-        $schema: 'http://json-schema.org/draft-06/schema#'
-        type: object
+        # definitions, type and $schema not necessary, default values used automatically
+        # definitions: {}, $schema: 'http://json-schema.org/draft-06/schema#', type: object
         properties:
           type: 
             type: string
