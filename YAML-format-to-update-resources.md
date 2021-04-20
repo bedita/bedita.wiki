@@ -111,9 +111,19 @@ create:
         default: null
         signed: false
 
-      
-
-
+    - name: enum_field
+      object: foos
+      property: enum
+      description: my enum type
+      is_column: true
+      column_attributes:
+        values:
+          - a
+          - b
+          - c
+          - d
+          - e
+        default: 'c'
 
 
 ```
