@@ -1,8 +1,8 @@
-* create temporary changelog file with `bin/cake change_log` script
-* update `CHANGES.md` file and push in BE4 repo (`4-cactus` branch)
-* use fresh clone for next step using `git clone git@github.com:bedita/bedita -b 4-cactus` 
-* `make release VERSION=4.x.x GITHUB_USER=### GITHUB_TOKEN=###` use GITHUB_TOKEN if 2FA is enabled
-  * this will do a lot of things, create tags, update version in `Core/config/bedita.ini`.... 
+* create a release changelog file with `bin/cake change_log <YYYY-MM-DD> 4.x.x` => where the start date `<YYYY-MM-DD>` can be the day after previous release - a `changelog-4.x.x.md` file is generated
+* update `CHANGES.md` file (using the one generated above) and push in BE4 repo (`4-cactus` branch)
+* create a fresh clone using `git clone git@github.com:bedita/bedita -b 4-cactus` 
+* enter this repo and launch `make release VERSION=4.x.x GITHUB_USER=### GITHUB_TOKEN=###` use GITHUB_TOKEN if 2FA is enabled
+  * this will do a lot of things like create tags, update version in `Core/config/bedita.ini` 
 
 * replace remote URL of https://manage.bedita.net/multimedia/view/2169 with with remote link of `.zip` file like (https://github.com/bedita/bedita/releases/download/untagged-e0ddfa376bfc0f58e71f/bedita-4-4-0.zip)
 
