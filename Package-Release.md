@@ -4,8 +4,10 @@
 * enter this repo and launch `make release VERSION=4.x.x GITHUB_USER=### GITHUB_TOKEN=###` use GITHUB_TOKEN if 2FA is enabled
   * this will do a lot of things like create tags, update version in `Core/config/bedita.ini` 
 
-* replace remote URL of https://manage.bedita.net/multimedia/view/2169 with with remote link of `.zip` file like (https://github.com/bedita/bedita/releases/download/untagged-e0ddfa376bfc0f58e71f/bedita-4-4-0.zip)
-
-* create release notes on github & news on bedita.com (same content) - change https://manage.bedita.net/documents/view/113 and Download relation accordingly
+* create release notes on github 
+* on bedita.com 
+ - add news (same gh release content) 
+ - replace remote URL of https://manage.bedita.net/multimedia/view/2169 with with remote link of `.zip` file like (https://github.com/bedita/bedita/releases/download/v4.4.0/bedita-4-4-0.zip)
+ - change https://manage.bedita.net/documents/view/113 and Download relation accordingly
 
 * review README.md and docs
