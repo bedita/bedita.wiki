@@ -1,7 +1,10 @@
-* create a release changelog file with `bin/cake change_log <YYYY-MM-DD> 4.x.x` => where the start date `<YYYY-MM-DD>` can be the day after previous release - a `changelog-4.x.x.md` file is generated
-* update `CHANGES.md` file (using the one generated above) and push in BE4 repo (`4-cactus` branch)
-* create a fresh clone using `git clone git@github.com:bedita/bedita -b 4-cactus` 
-* enter this repo and launch `make release VERSION=4.x.x GITHUB_USER=### GITHUB_TOKEN=###` use GITHUB_TOKEN if 2FA is enabled
+* using an up to date `5-salix` branch create a release changelog file with `bin/cake change_log <YYYY-MM-DD> 4.x.x` => where the start date `<YYYY-MM-DD>` can be the day after previous release - a `changelog-4.x.x.md` file is generated (also valid for `5.x.x` versions)
+
+* update `CHANGES.md` file (using the one generated above) and push in the corresponding repo (`4-cactus` branch for `4.x.x`, `5-salix` for `5.x.x`)
+
+* create a fresh clone using `git clone git@github.com:bedita/bedita -b 4-cactus` (or `-b 5-salix`)
+
+* enter this repo and launch `make release VERSION=4.x.x GITHUB_USER=### GITHUB_TOKEN=###` use GITHUB_TOKEN if 2FA is enabled (use `5.x.x` on `5-salix`)
   * this will do a lot of things like create tags, update version in `Core/config/bedita.ini` 
 
 * create release notes on github 
