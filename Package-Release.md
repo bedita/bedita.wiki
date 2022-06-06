@@ -1,4 +1,4 @@
-* using an up to date `5-salix` branch create a release changelog file with `bin/cake change_log <YYYY-MM-DD> 4.x.x` => where the start date `<YYYY-MM-DD>` can be the day after previous release - a `changelog-4.x.x.md` file is generated (also valid for `5.x.x` versions)
+* using an up to date `5-salix` branch create a release changelog file with `bin/cake change_log <YYYY-MM-DD> 4.x.x` => where the start date `<YYYY-MM-DD>` can be the day after previous release - a `changelog-4.x.x.md` file is generated. Works in the same way with `5.x.x` versions. Tip: you can use `git log --tags --simplify-by-decoration` to find the desired start date.
 
 * update `CHANGES.md` file (using the one generated above) and push in the corresponding repo (`4-cactus` branch for `4.x.x`, `5-salix` for `5.x.x`)
 
