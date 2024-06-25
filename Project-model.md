@@ -1,5 +1,3 @@
-# Introduction
-
 BEdita modelling data can be stored in `project_model.json` file. It's a special file that can define applications, objects, properties, relations, and other BEdita entities.
 
 # Export
