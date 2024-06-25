@@ -2,13 +2,13 @@
 
 BEdita modelling data can be stored in `project_model.json` file. It's a special file that can define applications, objects, properties, relations, and other BEdita entities.
 
-## Export project model data
+## Export
 
 You can export a BEdita model to a `project_model.json` via BEdita Manager: in Modelling module, press "Export" button. 
 
-## How to sync from command line
+## Update BEdita instance
 
-When you have a `project_model.json` file, you can sync it with your BEdita instance using the `project_model` shell command.
+When you have a `project_model.json` file, you can update your BEdita instance using the `project_model` shell command.
 
 ```bash
 $ bin/cake project_model
