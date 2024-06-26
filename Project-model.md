@@ -39,6 +39,66 @@ Below you can find a valid JSON file for `project_model`. Please remove every co
         },
         // more roles here
     ],
-    // ....
+    "property_types": [
+        {
+            // beware that currently property name cannot contain the "-" char
+            "name": "admission_type",
+            "params": {
+                "type": "string",
+                "enum": [
+                    "false",
+                    "free",
+                    "paid"
+                ]
+            }
+        },
+        {
+            "name": "open_at_night",
+            "params": {
+                "type": "boolean"
+            }
+        },
+        {
+            "name": "opening_hours",
+            "params": {
+                "type": "object",
+                "properties": {
+                    "sunday": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "open": {
+                                    "type": "string"
+                                },
+                                "close": {
+                                    "type": "string"
+                                },
+                                "id": {
+                                    "type": "string"
+                                },
+                                "isOpen": {
+                                    "type": "boolean"
+                                }
+                            }
+                        }
+                    },
+                    "monday": {
+                        // ....
+                    },
+                    // ....
+        },
+        {
+            "name": "position",
+            "params": {
+                "type": "number",
+                "enum": [
+                    0,
+                    50,
+                    100
+                ]
+            }
+        }
+    ],
 }
 ```
