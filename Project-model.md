@@ -174,6 +174,15 @@ Below you can find a valid JSON file for `project_model`. Please remove every co
             "object": "libraries",
             "property": "opening_hours"
         },
+    ],
+    "categories": [
+        {
+            "name": "Arti visive",
+            "label": "Arti visive",
+            "enabled": true,
+            "object": "events",
+            "parent": null
+        },
     ]
 }
 ```
