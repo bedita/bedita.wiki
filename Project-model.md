@@ -103,11 +103,10 @@ Below you can find a valid JSON file for `project_model`. Please remove every co
     "object_types": [
         {
             "is_abstract": false,
-            "singular": "audio_item",
-            "name": "audio",
-            "description": "Audio media model",
+            "singular": "event",
+            "name": "events",
+            "description": "Event model",
             "associations": [
-                "Streams",
                 "Categories",
                 "Tags"
             ],
@@ -115,14 +114,14 @@ Below you can find a valid JSON file for `project_model`. Please remove every co
             "enabled": true,
             "translation_rules": null,
             "is_translatable": true,
-            "table": "BEdita\/Core.Media",
-            "parent_name": "media"
+            "table": "Events",
+            "parent_name": "objects"
         },
         {
             "is_abstract": false,
-            "singular": "bibliography",
-            "name": "bibliographies",
-            "description": "Bibliography model",
+            "singular": "library",
+            "name": "libraries",
+            "description": "The library object type",
             "associations": [
                 "Categories",
                 "Tags"
@@ -131,34 +130,49 @@ Below you can find a valid JSON file for `project_model`. Please remove every co
             "enabled": true,
             "translation_rules": null,
             "is_translatable": true,
-            "table": "Bibliographies",
+            "table": "Libraries",
             "parent_name": "objects"
         },
     ],
     "relations": [
         {
-            "name": "download",
-            "label": "Download",
-            "inverse_name": "downloadable_in",
-            "inverse_label": "Downloadable in",
-            "description": "Item has download content",
+            "name": "see_also",
+            "label": "See also",
+            "inverse_name": "see_also",
+            "inverse_label": "See also",
+            "description": "For more details about Item see also other item",
             "left": [
-                "bibliographies",
-                "books",
-                "documents",
-                "events",
-                "exhibitions",
-                "faq_items",
-                "festivals",
-                "lecture_groups",
-                "news",
-                "places",
-                "profiles"
+                "libraries"
             ],
             "right": [
-                "files",
-                "images"
+                "events",
             ]
+        },
+    ],
+    "properties": [
+        {
+            "name": "paid_admission",
+            "description": null,
+            "is_nullable": true,
+            "read_only": false,
+            "object": "events",
+            "property": "admission_type"
+        },
+        {
+            "name": "night",
+            "description": null,
+            "is_nullable": true,
+            "read_only": false,
+            "object": "events",
+            "property": "open_at_night"
+        },
+        {
+            "name": "hours",
+            "description": null,
+            "is_nullable": true,
+            "read_only": false,
+            "object": "libraries",
+            "property": "opening_hours"
         },
     ]
 }
