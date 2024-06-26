@@ -26,7 +26,6 @@ Below you can find a valid JSON file for `project_model`. Please remove every co
             "description": "API for app-1",
             "enabled": true
         },
-        // more applications
     ],
     "roles": [
         {
@@ -37,7 +36,6 @@ Below you can find a valid JSON file for `project_model`. Please remove every co
             "name": "editor",
             "description": "Editors role"
         },
-        // more roles here
     ],
     "property_types": [
         {
@@ -87,6 +85,8 @@ Below you can find a valid JSON file for `project_model`. Please remove every co
                         // ....
                     },
                     // ....
+                }
+            }
         },
         {
             "name": "position",
@@ -100,5 +100,66 @@ Below you can find a valid JSON file for `project_model`. Please remove every co
             }
         }
     ],
+    "object_types": [
+        {
+            "is_abstract": false,
+            "singular": "audio_item",
+            "name": "audio",
+            "description": "Audio media model",
+            "associations": [
+                "Streams",
+                "Categories",
+                "Tags"
+            ],
+            "hidden": null,
+            "enabled": true,
+            "translation_rules": null,
+            "is_translatable": true,
+            "table": "BEdita\/Core.Media",
+            "parent_name": "media"
+        },
+        {
+            "is_abstract": false,
+            "singular": "bibliography",
+            "name": "bibliographies",
+            "description": "Bibliography model",
+            "associations": [
+                "Categories",
+                "Tags"
+            ],
+            "hidden": null,
+            "enabled": true,
+            "translation_rules": null,
+            "is_translatable": true,
+            "table": "Bibliographies",
+            "parent_name": "objects"
+        },
+    ],
+    "relations": [
+        {
+            "name": "download",
+            "label": "Download",
+            "inverse_name": "downloadable_in",
+            "inverse_label": "Downloadable in",
+            "description": "Item has download content",
+            "left": [
+                "bibliographies",
+                "books",
+                "documents",
+                "events",
+                "exhibitions",
+                "faq_items",
+                "festivals",
+                "lecture_groups",
+                "news",
+                "places",
+                "profiles"
+            ],
+            "right": [
+                "files",
+                "images"
+            ]
+        },
+    ]
 }
 ```
