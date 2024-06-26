@@ -13,3 +13,32 @@ $ bin/cake project_model
 ```
 
 You can use the option "--delete" to remove data not present in the `project_model.json` file. The system will ask you to confirm the deletion.
+
+# A project_model file example
+
+Below you can find a valid JSON file for `project_model`. Please remove every comment before using this file as a reference on your project. This example is useful to know which type of data can be used. Anyway, it is recommended to always start editing a previously exported `project_model` file.
+
+```json
+{
+    "applications": [
+        {
+            "name": "app-1",
+            "description": "API for app-1",
+            "enabled": true
+        },
+        // more applications
+    ],
+    "roles": [
+        {
+            "name": "admin",
+            "description": "Administrators role"
+        },
+        {
+            "name": "editor",
+            "description": "Editors role"
+        },
+        // more roles here
+    ],
+    // ....
+}
+```
